@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online Compiler - LearnMore</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Fira+Code:wght@400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/home.css">
+    <style>
+        .compiler-layout {
+            display: grid;
+            grid-template-columns: 350px 1fr 350px;
+            /* 3-column layout */
+            gap: 1.5rem;
+            height: calc(100vh - 100px);
+        }
+
+        .desc-panel {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 0.5rem;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .desc-content {
+            padding: 1rem;
+            overflow-y: auto;
+            color: var(--text-primary);
+            line-height: 1.6;
+            font-size: 0.95rem;
+        }
+
+        .desc-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .difficulty-badge {
+            display: inline-block;
+            padding: 0.2rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .diff-Easy {
+            background: rgba(34, 197, 94, 0.2);
+            color: #22c55e;
+        }
+
+        .diff-Medium {
+            background: rgba(234, 179, 8, 0.2);
+            color: #eab308;
+        }
+
+        .diff-Hard {
+            background: rgba(239, 68, 68, 0.2);
+            color: #ef4444;
+        }
+
+        .example-box {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 0.75rem;
+            border-radius: 0.5rem;
+            margin: 0.5rem 0;
+            font-family: 'Fira Code', monospace;
+            font-size: 0.85rem;
+        }
+
+        .test-case-status {
+            margin-top: 1rem;
+            padding: 0.75rem;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 0.5rem;
+            font-family: 'Fira Code';
+            display: none;
+        }
+
+        .editor-container {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .code-editor {
+            flex: 1;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 0.5rem;
+            font-family: 'Fira Code', monospace;
+            padding: 1rem;
+            color: var(--text-primary);
+            resize: none;
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+
+        .code-editor:focus {
+            outline: none;
+            border-color: var(--accent-primary);
+        }
+
+        .output-panel {
+            background: #1e1e1e;
+            border-radius: 0.5rem;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .panel-header {
+            padding: 0.75rem 1rem;
+            background: rgba(255, 255, 255, 0.05);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            font-weight: 600;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .output-content {
+            flex: 1;
+            padding: 1rem;
+            font-family: 'Fira Code', monospace;
+            color: #d4d4d4;
+            font-size: 0.9rem;
+            white-space: pre-wrap;
+        }
+
+        .lang-select {
+            padding: 0.5rem;
+            background: var(--bg-primary);
+            border: 1px solid var(--border-color);
+            border-radius: 0.25rem;
+            color: var(--text-primary);
+            font-family: var(--font-sans);
+        }
+
+        @media (max-width: 1024px) {
+            .compiler-layout {
+                grid-template-columns: 1fr;
+                height: auto;
+            }
+
+            .code-editor {
+                min-height: 400px;
+            }
+        }
+
+        /* Submission Stats Styles */
+        .submission-result {
+            margin-top: 1rem;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 0.5rem;
+            padding: 1rem;
+            display: none;
+            /* Hidden by default */
+            animation: fadeIn 0.4s ease;
+        }
+
+        .status-header {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .status-success {
+            color: #22c55e;
+        }
+
+        .status-error {
+            color: #ef4444;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .stat-card {
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 0.5rem;
+            padding: 0.75rem;
+            border: 1px solid var(--border-color);
+        }
+
+        .stat-label {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            margin-bottom: 0.25rem;
+        }
+
+        .stat-value {
+            font-size: 1.1rem;
+            font-weight: 700;
+            font-family: 'Fira Code', monospace;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-bar-container {
+            height: 6px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 3px;
+            overflow: hidden;
+            margin-bottom: 0.25rem;
+        }
+
+        .stat-bar {
+            height: 100%;
+            border-radius: 3px;
+            width: 0%;
+            transition: width 1s ease-out;
+        }
+
+        .stat-beats {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar glass">
+        <a href="home.html" class="nav-brand gradient-text">LearnMore</a>
+        <div class="nav-links">
+            <span style="font-weight: 600;">Compiler</span>
+        </div>
+        <div class="nav-actions">
+            <button id="themeToggle" class="theme-toggle">☀️</button>
+            <a href="practice.html" class="btn btn-outline" style="padding: 0.5rem 1rem; font-size: 0.875rem;">Exit</a>
+        </div>
+    </nav>
+
+    <main class="container main-content">
+        <div class="compiler-layout fade-in">
+            <!-- Description Panel -->
+            <div class="desc-panel" id="descPanel" style="display: none;">
+                <div class="panel-header">Problem Description</div>
+                <div class="desc-content" id="problemDescription">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+
+            <!-- Editor Side -->
+            <div class="editor-container">
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                    <div style="display: flex; gap: 1rem; align-items: center;">
+                        <!-- <h2 style="font-size: 1.25rem;">Code Editer</h2> -->
+                        <select class="lang-select" id="languageSelect">
+                            <option value="java">Java</option>
+                            <option value="python">Python</option>
+                            <option value="c">C</option>
+                            <option value="cpp">C++</option>
+                            <option value="javascript">JavaScript</option>
+                        </select>
+                    </div>
+                    <div style="display: flex; gap: 0.5rem;">
+                        <button class="btn btn-outline" id="downloadBtn" title="Save Code (Ctrl+S)"
+                            style="font-size: 0.9rem; padding: 0.5rem 1rem;">
+                            💾 Save
+                        </button>
+                        <button class="btn btn-primary" id="runBtn" title="Run Code (Ctrl+Enter)">Run Code ▶</button>
+                        <button class="btn btn-primary" id="submitBtn" style="background: #22c55e;"
+                            title="Submit Solution">Submit ✓</button>
+                    </div>
+                </div>
+                <!-- Editor -->
+                <textarea class="code-editor" id="codeEditor" spellcheck="false"
+                    placeholder="Write your code here..."></textarea>
+                <!-- Stdin Input -->
+                <div style="margin-top: 0.5rem;">
+                    <label
+                        style="font-size: 0.875rem; color: var(--text-secondary); display: block; margin-bottom: 0.25rem;">Standard
+                        Input (Stdin)</label>
+                    <textarea class="code-editor" id="stdinInput" style="height: 100px; min-height: 80px;"
+                        placeholder="Enter input for your program here..."></textarea>
+                </div>
+
+                <!-- Submission Status -->
+                <div id="submissionResult" class="submission-result">
+                    <div class="status-header" id="statusHeader">
+                        <!-- Populated by JS -->
+                    </div>
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-label">Runtime</div>
+                            <div style="display: flex; justify-content: space-between; align-items: baseline;">
+                                <div class="stat-value" id="runtimeValue">--</div>
+                                <div id="runtimeComplex"
+                                    style="font-family: 'Fira Code'; color: var(--accent-primary); font-size: 0.9rem;">
+                                </div>
+                            </div>
+                            <div class="stat-bar-container">
+                                <div class="stat-bar" id="runtimeBar" style="background: #22c55e;"></div>
+                            </div>
+                            <div class="stat-beats" id="runtimeBeats">Beats --%</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-label">Memory</div>
+                            <div style="display: flex; justify-content: space-between; align-items: baseline;">
+                                <div class="stat-value" id="memoryValue">--</div>
+                                <div id="memoryComplex"
+                                    style="font-family: 'Fira Code'; color: var(--accent-secondary); font-size: 0.9rem;">
+                                </div>
+                            </div>
+                            <div class="stat-bar-container">
+                                <div class="stat-bar" id="memoryBar" style="background: #8b5cf6;"></div>
+                            </div>
+                            <div class="stat-beats" id="memoryBeats">Beats --%</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Output Side -->
+            <div class="output-panel">
+                <div class="panel-header">
+                    <span>Output</span>
+                    <button class="btn btn-outline" style="padding: 0.2rem 0.5rem; font-size: 0.75rem;"
+                        onclick="clearOutput()">Clear</button>
+                </div>
+                <div class="output-content" id="outputConsole">
+                    // Output will appear here...
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="scripts/main.js"></script>
+    <script src="scripts/popup.js"></script>
+    <script src="scripts/problems.js"></script>
+    <script src="scripts/compiler.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Doubts - LearnMore Admin</title>
+    <!-- Styles -->
+    <link rel="stylesheet" href="../user/styles/main.css">
+    <link rel="stylesheet" href="styles/admin.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+</head>
+
+<body>
+    <div class="admin-container">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <a href="dashboard.html" class="logo gradient-text">LearnMore Admin</a>
+            </div>
+
+            <nav class="sidebar-menu">
+                <a href="dashboard.html" class="menu-item">
+                    <i class='bx bxs-dashboard'></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="manage-courses.html" class="menu-item">
+                    <i class='bx bxs-book-content'></i>
+                    <span>Manage Courses</span>
+                </a>
+                <a href="manage-live.html" class="menu-item">
+                    <i class='bx bxs-video'></i>
+                    <span>Manage Live Classes</span>
+                </a>
+                <a href="manage-quiz.html" class="menu-item">
+                    <i class='bx bxs-brain'></i>
+                    <span>Manage Quiz</span>
+                </a>
+                <a href="manage-practice.html" class="menu-item">
+                    <i class='bx bxs-terminal'></i>
+                    <span>Manage Practice</span>
+                </a>
+                <a href="manage-company.html" class="menu-item">
+                    <i class='bx bxs-buildings'></i>
+                    <span>Company Questions</span>
+                </a>
+                <a href="manage-doubts.html" class="menu-item active">
+                    <i class='bx bxs-message-rounded-dots'></i>
+                    <span>Manage Doubts</span>
+                </a>
+                <a href="manage-placements.html" class="menu-item">
+                    <i class='bx bxs-graduation'></i>
+                    <span>Manage Placements</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <a href="#" class="menu-item" id="logoutBtn">
+                    <i class='bx bx-log-out'></i>
+                    <span>Logout</span>
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="top-header">
+                <div class="header-left">
+                    <button class="toggle-sidebar" id="sidebarToggle">
+                        <i class='bx bx-menu'></i>
+                    </button>
+                </div>
+                <div class="header-right">
+                    <button class="btn btn-outline" style="padding: 0.5rem;" onclick="toggleTheme()">
+                        <i class='bx bx-moon'></i>
+                    </button>
+                    <div class="admin-profile">
+                        <div class="avatar">AD</div>
+                    </div>
+                </div>
+            </header>
+
+            <div class="content-wrapper fade-in">
+                <div class="page-header">
+                    <h1 class="page-title">Student Doubts</h1>
+                </div>
+
+                <!-- Doubts Filters -->
+                <div class="filter-buttons" style="margin-bottom: 2rem; display: flex; gap: 1rem;">
+                    <button id="btnAll" class="btn btn-primary" onclick="filterDoubts('All')">All</button>
+                    <button id="btnPending" class="btn btn-outline" onclick="filterDoubts('Pending')">Pending</button>
+                    <button id="btnResolved" class="btn btn-outline"
+                        onclick="filterDoubts('Resolved')">Resolved</button>
+                </div>
+
+                <!-- Doubts Table -->
+                <div class="table-card glass">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Student</th>
+                                <th>Category</th>
+                                <th style="width: 40%;">Question</th>
+                                <th>Status</th>
+                                <th style="text-align: right;">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="doubtsTableBody">
+                            <!-- Rows injected here -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Reply Modal -->
+                <div id="replyModal" class="glass"
+                    style="display: none; position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); padding: 2rem; border-radius: 1rem; z-index: 100; min-width: 400px; box-shadow: var(--shadow-lg);">
+                    <h3 style="margin-bottom: 1rem;">Reply to Doubt</h3>
+                    <p id="doubtQuestionPreview"
+                        style="margin-bottom: 1rem; color: var(--text-secondary); font-style: italic;"></p>
+
+                    <div class="input-group">
+                        <label class="input-label">Your Reply</label>
+                        <textarea id="replyText" class="input-field" rows="4"
+                            placeholder="Type answer here..."></textarea>
+                    </div>
+
+                    <div style="text-align: right; display: flex; gap: 1rem; justify-content: flex-end;">
+                        <button class="btn btn-outline" onclick="closeReplyModal()">Cancel</button>
+                        <button class="btn btn-primary" onclick="submitReply()">Send Reply</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="scripts/admin-utils.js"></script>
+    <script src="scripts/manage-doubts.js"></script>
+</body>
+
+</html>

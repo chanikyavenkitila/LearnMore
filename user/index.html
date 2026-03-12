@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome to LearnMore</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/auth.css">
+</head>
+
+<body>
+    <div class="auth-container">
+        <div class="glass auth-card fade-in">
+            <header class="auth-header">
+                <a href="#" class="logo gradient-text">LearnMore</a>
+                <p class="auth-subtitle">Your journey to excellence starts here.</p>
+            </header>
+
+            <div class="auth-tabs">
+                <div class="tab-btn active" id="loginTab">Login</div>
+                <div class="tab-btn" id="registerTab">Register</div>
+            </div>
+
+            <!-- Login Form -->
+            <form id="loginForm" class="auth-form active">
+                <div class="input-group">
+                    <label class="input-label">Email Address</label>
+                    <input type="email" class="input-field" placeholder="student@example.com" required>
+                </div>
+                <div class="input-group">
+                    <label class="input-label">Password</label>
+                    <input type="password" class="input-field" placeholder="••••••••" required>
+                </div>
+                <div style="display: flex; justify-content: flex-end; margin-bottom: 1.5rem;">
+                    <a href="#" class="link" style="font-size: 0.875rem;">Forgot Password?</a>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Sign In</button>
+            </form>
+
+            <!-- Register Form -->
+            <form id="registerForm" class="auth-form">
+                <div class="input-group">
+                    <label class="input-label">Full Name</label>
+                    <input type="text" class="input-field" placeholder="Enter Your Name" required>
+                </div>
+                <div class="input-group">
+                    <label class="input-label">Email Address</label>
+                    <input type="email" class="input-field" placeholder="student@example.com" required>
+                </div>
+                <div class="input-group">
+                    <label class="input-label">Password</label>
+                    <input type="password" class="input-field" placeholder="Create a strong password" required>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Create Account</button>
+            </form>
+
+            <div class="social-login">
+                <p style="text-align: center; font-size: 0.875rem; color: var(--text-secondary);">Or continue with</p>
+                <div class="social-btns">
+                    <button class="social-icon">G</button>
+                    <button class="social-icon">L</button>
+                    <button class="social-icon">F</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="scripts/popup.js"></script>
+    <script src="scripts/auth.js"></script>
+</body>
+
+</html>

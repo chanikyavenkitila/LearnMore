@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ATS Resume Analyzer - LearnMore</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/home.css">
+    <style>
+        .ats-container {
+            max-width: 800px;
+            margin: 4rem auto;
+            text-align: center;
+        }
+
+        .upload-area {
+            border: 2px dashed var(--border-color);
+            border-radius: 1rem;
+            padding: 3rem;
+            margin: 2rem 0;
+            cursor: pointer;
+            transition: var(--transition-base);
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        .upload-area:hover {
+            border-color: var(--accent-primary);
+            background: rgba(59, 130, 246, 0.05);
+        }
+
+        .result-card {
+            display: none;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 1rem;
+            padding: 2rem;
+            margin-top: 2rem;
+            text-align: left;
+            animation: slideUp 0.5s ease;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .score-circle {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: var(--accent-gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: white;
+            margin: 0 auto 1.5rem;
+            box-shadow: 0 0 20px rgba(59, 130, 246, 0.4);
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            border-radius: 2rem;
+            font-weight: 600;
+            font-size: 0.875rem;
+            margin-bottom: 1rem;
+        }
+
+        .status-success {
+            background: rgba(16, 185, 129, 0.2);
+            color: #10b981;
+        }
+
+        .status-fail {
+            background: rgba(239, 68, 68, 0.2);
+            color: #ef4444;
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar glass">
+        <a href="home.html" class="nav-brand gradient-text">LearnMore</a>
+        <div class="nav-actions">
+            <button id="themeToggle" class="theme-toggle">☀️</button>
+            <a href="placement.html" class="btn btn-outline">Back to Jobs</a>
+        </div>
+    </nav>
+    <main class="container main-content">
+        <div class="ats-container fade-in">
+            <h1 class="hero-title">AI Resume Analyzer</h1>
+            <p class="hero-subtitle">Upload your resume to check ATS compatibility. Score > 8.5 required to apply.</p>
+            <div class="upload-area" id="dropZone">
+                <input type="file" id="resumeInput" accept=".pdf,.doc,.docx" style="display: none;">
+                <div style="font-size: 3rem; margin-bottom: 1rem;">📄</div>
+                <h3 style="margin-bottom: 0.5rem;">Click to upload or drag and drop</h3>
+                <p style="color: var(--text-secondary); font-size: 0.875rem;">PDF, DOCX (Max 5MB)</p>
+            </div>
+            <button id="analyzeBtn" class="btn btn-primary" style="padding: 1rem 3rem; font-size: 1.1rem;"
+                disabled>Analyze Resume</button>
+            <div id="scanningUI" style="display: none; margin-top: 2rem;">
+                <p style="margin-bottom: 1rem;">Scanning Resume...</p>
+            </div>
+            <div id="resultCard" class="result-card">
+                <div style="text-align: center;">
+                    <div class="score-circle" id="scoreValue">--</div>
+                    <div id="statusBadge" class="status-badge">Processing...</div>
+                </div>
+                <h3 style="margin-bottom: 1rem;">ATS Analysis Report</h3>
+                <div id="analysisContent"></div>
+                <div id="applyAction" style="margin-top: 2rem; text-align: center; display: none;">
+                    <button class="btn btn-primary" onclick="alert('Application Submitted!')">Confirm
+                        Application</button>
+                </div>
+            </div>
+        </div>
+    </main>
+    <script src="scripts/main.js"></script>
+    <script>
+        const dropZone = document.getElementById('dropZone');
+        const fileInput = document.getElementById('resumeInput');
+        const analyzeBtn = document.getElementById('analyzeBtn');
+        const scanningUI = document.getElementById('scanningUI');
+        const resultCard = document.getElementById('resultCard');
+        const scoreValue = document.getElementById('scoreValue');
+        const statusBadge = document.getElementById('statusBadge');
+        const analysisContent = document.getElementById('analysisContent');
+        const applyAction = document.getElementById('applyAction');
+
+        dropZone.addEventListener('click', () => fileInput.click());
+        fileInput.addEventListener('change', () => {
+            if (fileInput.files.length > 0) {
+                dropZone.style.borderColor = 'var(--accent-primary)';
+                dropZone.querySelector('h3').textContent = fileInput.files[0].name;
+                analyzeBtn.disabled = false;
+            }
+        });
+
+        analyzeBtn.addEventListener('click', () => {
+            analyzeBtn.style.display = 'none';
+            dropZone.style.display = 'none';
+            scanningUI.style.display = 'block';
+            setTimeout(() => {
+                scanningUI.style.display = 'none';
+                resultCard.style.display = 'block';
+                performAnalysis();
+            }, 2500);
+        });
+
+        function performAnalysis() {
+            const score = (7.0 + Math.random() * 2.9).toFixed(1);
+            scoreValue.textContent = score;
+            let isEligible = score > 8.5;
+            if (isEligible) {
+                statusBadge.textContent = 'ELIGIBLE TO APPLY';
+                statusBadge.className = 'status-badge status-success';
+                analysisContent.innerHTML = '<div>✅ Keyword Match: High (95%)</div><div>✅ Formatting: Clean</div><div>✅ Skills: Java, Python detected</div><p style="margin-top: 1rem;"><strong>Conclusion:</strong> Eligible to proceed.</p>';
+                applyAction.style.display = 'block';
+            } else {
+                statusBadge.textContent = 'NOT ELIGIBLE';
+                statusBadge.className = 'status-badge status-fail';
+                analysisContent.innerHTML = '<div>❌ Keyword Match: Low (65%)</div><div>⚠️ Formatting Issues</div><p style="margin-top: 1rem;"><strong>Conclusion:</strong> Score >8.5 required.</p><div style="background: rgba(255,255,255,0.05); padding: 1rem; border-radius: 0.5rem; margin-top: 1rem;"><strong>Suggestions:</strong><ul style="list-style-position: inside; margin-top: 0.5rem;"><li>Add more keywords</li><li>Use single-column layout</li><li>Quantify achievements</li></ul></div>';
+            }
+        }
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Courses - LearnMore</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/png" href="images/favicon.png">
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/home.css">
+</head>
+
+<body>
+    <nav class="navbar glass">
+        <a href="home.html" class="nav-brand gradient-text">LearnMore</a>
+        <button class="mobile-menu-btn">☰</button>
+        <div class="nav-links">
+            <a href="home.html" class="nav-item home">Home</a>
+            <a href="courses.html" class="nav-item active">Courses</a>
+            <a href="quiz.html" class="nav-item">Quiz</a>
+            <a href="practice.html" class="nav-item">Practice</a>
+            <a href="placement.html" class="nav-item">Placement</a>
+            <a href="doubts.html" class="nav-item">Doubts</a>
+            <a href="company.html" class="nav-item">Company Questions</a>
+            <a href="live-classes.html" class="nav-item">Live Classes</a>
+            <a href="compiler.html" class="nav-item">Compiler</a>
+        </div>
+        <div class="nav-actions">
+            <button id="themeToggle" class="theme-toggle">☀️</button>
+            <a href="profile.html" class="profile-avatar" title="My Profile">C</a>
+            <a href="index.html" class="btn btn-outline logout-btn"
+                style="padding: 0.5rem 1rem; font-size: 0.875rem;">Logout</a>
+        </div>
+    </nav>
+
+    <main class="container main-content">
+        <section class="hero-section fade-in">
+            <h1 class="hero-title">Explore Courses</h1>
+            <p class="hero-subtitle">Expand your skills with our industry-leading curriculum.</p>
+        </section>
+
+        <section class="courses-section fade-in" style="animation-delay: 0.2s;">
+            <div class="course-grid">
+                <!-- Repeated Courses for demo -->
+                <article class="course-card glass" onclick="window.location.href='course-player.html'"
+                    style="cursor: pointer;">
+                    <div class="course-image">
+                        <img src="https://images.unsplash.com/photo-1547658719-da2b51169166?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                            alt="Web Dev" style="width: 100%; height: 100%; object-fit: cover;">
+                        <span class="course-tag">Popular</span>
+                    </div>
+                    <div class="course-content">
+                        <h3 class="course-title">Full Stack Web Development</h3>
+                        <p class="course-desc">Master HTML, CSS, JavaScript, React, and Node.js.</p>
+                        <div class="course-meta"><span>42 Lessons</span><span>Beginner</span></div>
+                    </div>
+                </article>
+                <article class="course-card glass">
+                    <div class="course-image">
+                        <img src="https://images.unsplash.com/photo-1555949963-ff9fe0c870eb?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                            alt="DSA" style="width: 100%; height: 100%; object-fit: cover;">
+                        <span class="course-tag">Trending</span>
+                    </div>
+                    <div class="course-content">
+                        <h3 class="course-title">Data Structures & Jobs</h3>
+                        <p class="course-desc">Ace your coding interviews with DSA in Java/Python.</p>
+                        <div class="course-meta"><span>60 Lessons</span><span>Intermediate</span></div>
+                    </div>
+                </article>
+                <article class="course-card glass">
+                    <div class="course-image">
+                        <img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                            alt="System Design" style="width: 100%; height: 100%; object-fit: cover;">
+                    </div>
+                    <div class="course-content">
+                        <h3 class="course-title">System Design</h3>
+                        <p class="course-desc">Learn how to design scalable systems.</p>
+                        <div class="course-meta"><span>25 Lessons</span><span>Advanced</span></div>
+                    </div>
+                </article>
+                <article class="course-card glass">
+                    <div class="course-image">
+                        <img src="https://images.unsplash.com/photo-1561070791-2526d30994b5?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                            alt="UI Design" style="width: 100%; height: 100%; object-fit: cover;">
+                    </div>
+                    <div class="course-content">
+                        <h3 class="course-title">UI/UX Design</h3>
+                        <p class="course-desc">Create beautiful user interfaces and experiences.</p>
+                        <div class="course-meta"><span>30 Lessons</span><span>Beginner</span></div>
+                    </div>
+                </article>
+                <article class="course-card glass">
+                    <div class="course-image">
+                        <img src="https://images.unsplash.com/photo-1551650975-87deedd944c3?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                            alt="Mobile App" style="width: 100%; height: 100%; object-fit: cover;">
+                    </div>
+                    <div class="course-content">
+                        <h3 class="course-title">Mobile App Dev</h3>
+                        <p class="course-desc">Build performant iOS and Android apps with Flutter.</p>
+                        <div class="course-meta"><span>50 Lessons</span><span>Intermediate</span></div>
+                    </div>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <script src="scripts/main.js"></script>
+    <script src="scripts/nav.js"></script>
+</body>
+
+</html>

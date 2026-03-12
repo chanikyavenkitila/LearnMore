@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Quiz - LearnMore Admin</title>
+    <!-- Styles -->
+    <link rel="stylesheet" href="../user/styles/main.css">
+    <link rel="stylesheet" href="styles/admin.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+</head>
+
+<body>
+    <div class="admin-container">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <a href="dashboard.html" class="logo gradient-text">LearnMore Admin</a>
+            </div>
+
+            <nav class="sidebar-menu">
+                <a href="dashboard.html" class="menu-item">
+                    <i class='bx bxs-dashboard'></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="manage-courses.html" class="menu-item">
+                    <i class='bx bxs-book-content'></i>
+                    <span>Manage Courses</span>
+                </a>
+                <a href="manage-live.html" class="menu-item">
+                    <i class='bx bxs-video'></i>
+                    <span>Manage Live Classes</span>
+                </a>
+                <a href="manage-quiz.html" class="menu-item active">
+                    <i class='bx bxs-brain'></i>
+                    <span>Manage Quiz</span>
+                </a>
+                <a href="manage-practice.html" class="menu-item">
+                    <i class='bx bxs-terminal'></i>
+                    <span>Manage Practice</span>
+                </a>
+                <a href="manage-company.html" class="menu-item">
+                    <i class='bx bxs-buildings'></i>
+                    <span>Company Questions</span>
+                </a>
+                <a href="manage-doubts.html" class="menu-item">
+                    <i class='bx bxs-message-rounded-dots'></i>
+                    <span>Manage Doubts</span>
+                </a>
+                <a href="manage-placements.html" class="menu-item">
+                    <i class='bx bxs-graduation'></i>
+                    <span>Manage Placements</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <a href="#" class="menu-item" id="logoutBtn">
+                    <i class='bx bx-log-out'></i>
+                    <span>Logout</span>
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="top-header">
+                <div class="header-left">
+                    <button class="toggle-sidebar" id="sidebarToggle">
+                        <i class='bx bx-menu'></i>
+                    </button>
+                </div>
+                <div class="header-right">
+                    <button class="btn btn-outline" style="padding: 0.5rem;" onclick="toggleTheme()">
+                        <i class='bx bx-moon'></i>
+                    </button>
+                    <div class="admin-profile">
+                        <div class="avatar">AD</div>
+                    </div>
+                </div>
+            </header>
+
+            <div class="content-wrapper fade-in">
+                <div class="page-header">
+                    <h1 class="page-title">Manage Quiz Questions</h1>
+                </div>
+
+                <!-- Add Quiz Form -->
+                <div class="card glass mb-4" style="padding: 1.5rem; margin-bottom: 2rem;">
+                    <h3 style="margin-bottom: 1rem;">Add New Question</h3>
+                    <form id="addQuizForm">
+                        <input type="hidden" id="editIndex">
+
+                        <div class="input-group">
+                            <label class="input-label">Question Text</label>
+                            <textarea id="questionText" class="input-field" rows="3" required
+                                placeholder="Enter the question here..."></textarea>
+                        </div>
+
+                        <div class="grid-2-col" style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                            <div class="input-group">
+                                <label class="input-label">Option A</label>
+                                <input type="text" id="option1" class="input-field" required>
+                            </div>
+                            <div class="input-group">
+                                <label class="input-label">Option B</label>
+                                <input type="text" id="option2" class="input-field" required>
+                            </div>
+                        </div>
+
+                        <div class="grid-2-col" style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                            <div class="input-group">
+                                <label class="input-label">Option C</label>
+                                <input type="text" id="option3" class="input-field" required>
+                            </div>
+                            <div class="input-group">
+                                <label class="input-label">Option D</label>
+                                <input type="text" id="option4" class="input-field" required>
+                            </div>
+                        </div>
+
+                        <div class="grid-2-col" style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                            <div class="input-group">
+                                <label class="input-label">Correct Option</label>
+                                <select id="correctOption" class="input-field" required>
+                                    <option value="1">Option A</option>
+                                    <option value="2">Option B</option>
+                                    <option value="3">Option C</option>
+                                    <option value="4">Option D</option>
+                                </select>
+                            </div>
+                            <div class="input-group">
+                                <label class="input-label">Explanation</label>
+                                <input type="text" id="explanation" class="input-field" placeholder="Brief explanation">
+                            </div>
+                        </div>
+
+                        <div style="text-align: right;">
+                            <button type="button" class="btn btn-outline" id="cancelBtn"
+                                style="margin-right: 0.5rem; display: none;">Cancel</button>
+                            <button type="submit" class="btn btn-primary" id="saveBtn">Add Question</button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Quiz Table -->
+                <div class="table-card glass">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th style="width: 50%;">Question</th>
+                                <th>Correct Ans</th>
+                                <th style="text-align: right;">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="quizTableBody">
+                            <!-- Rows injected here -->
+                        </tbody>
+                    </table>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <script src="scripts/admin-utils.js"></script>
+    <script src="scripts/manage-quiz.js"></script>
+</body>
+
+</html>

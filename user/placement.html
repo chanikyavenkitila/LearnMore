@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Placements - LearnMore</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/home.css">
+    <style>
+        .job-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+
+        .job-card {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 1rem;
+            padding: 1.5rem;
+            transition: var(--transition-base);
+            position: relative;
+        }
+
+        .job-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent-primary);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .company-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .company-name {
+            font-size: 1.25rem;
+            font-weight: 700;
+        }
+
+        .job-details {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            font-size: 0.875rem;
+        }
+
+        .detail-item {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .detail-label {
+            color: var(--text-secondary);
+            font-size: 0.75rem;
+        }
+
+        .detail-value {
+            font-weight: 500;
+        }
+
+        .requirements-list {
+            list-style: disc inside;
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+            margin-bottom: 1.5rem;
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar glass">
+        <a href="home.html" class="nav-brand gradient-text">LearnMore</a>
+        <button class="mobile-menu-btn">☰</button>
+        <div class="nav-links">
+            <a href="home.html" class="nav-item home">Home</a>
+            <a href="courses.html" class="nav-item">Courses</a>
+            <a href="quiz.html" class="nav-item">Quiz</a>
+            <a href="practice.html" class="nav-item">Practice</a>
+            <a href="placement.html" class="nav-item active">Placement</a>
+            <a href="doubts.html" class="nav-item">Doubts</a>
+            <a href="company.html" class="nav-item">Company Questions</a>
+            <a href="live-classes.html" class="nav-item">Live Classes</a>
+            <a href="compiler.html" class="nav-item">Compiler</a>
+        </div>
+        <div class="nav-actions">
+            <button id="themeToggle" class="theme-toggle">☀️</button>
+            <a href="profile.html" class="profile-avatar" title="My Profile">C</a>
+            <a href="logout.html" class="btn btn-outline logout-btn">Logout</a>
+        </div>
+    </nav>
+
+    <main class="container main-content">
+        <section class="hero-section fade-in">
+            <h1 class="hero-title">Career Opportunities</h1>
+            <p class="hero-subtitle">Apply to top companies hiring freshers and experienced professionals.</p>
+        </section>
+
+        <section class="job-grid fade-in" style="animation-delay: 0.2s;">
+            <!-- Job Card 1 -->
+            <article class="job-card">
+                <div class="company-header">
+                    <h3 class="company-name">TechCorp Solutions</h3>
+                    <span class="course-tag" style="position: static; background: var(--accent-primary);">Active</span>
+                </div>
+                <div class="job-details">
+                    <div class="detail-item">
+                        <span class="detail-label">Location</span>
+                        <span class="detail-value">Bangalore, India</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Package</span>
+                        <span class="detail-value">8 LPA</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Batch</span>
+                        <span class="detail-value">2024, 2025</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Gender</span>
+                        <span class="detail-value">Any</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Qualification</span>
+                        <span class="detail-value">B.Tech / MCA</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Bond</span>
+                        <span class="detail-value">2 Years</span>
+                    </div>
+                </div>
+                <h4 style="font-size: 0.9rem; margin-bottom: 0.5rem; font-weight: 600;">Requirements:</h4>
+                <ul class="requirements-list">
+                    <li>Strong knowledge of Java/Python</li>
+                    <li>Good understanding of OOPS concepts</li>
+                    <li>Excellent communication skills</li>
+                </ul>
+                <a href="apply.html" class="btn btn-primary" style="width: 100%; text-decoration: none;">Apply Now</a>
+            </article>
+
+            <!-- Job Card 2 -->
+            <article class="job-card">
+                <div class="company-header">
+                    <h3 class="company-name">InnovateX</h3>
+                    <span class="course-tag"
+                        style="position: static; background: var(--accent-secondary);">Hiring</span>
+                </div>
+                <div class="job-details">
+                    <div class="detail-item">
+                        <span class="detail-label">Location</span>
+                        <span class="detail-value">Hyderabad</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Package</span>
+                        <span class="detail-value">12 LPA</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Batch</span>
+                        <span class="detail-value">2025</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Gender</span>
+                        <span class="detail-value">Any</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Qualification</span>
+                        <span class="detail-value">B.E / B.Tech</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Bond</span>
+                        <span class="detail-value">None</span>
+                    </div>
+                </div>
+                <h4 style="font-size: 0.9rem; margin-bottom: 0.5rem; font-weight: 600;">Requirements:</h4>
+                <ul class="requirements-list">
+                    <li>Experience with React & Node.js</li>
+                    <li>Problem solving skills</li>
+                    <li>Knowledge of Databases (SQL/NoSQL)</li>
+                </ul>
+                <a href="apply.html" class="btn btn-primary" style="width: 100%; text-decoration: none;">Apply Now</a>
+            </article>
+
+            <!-- Job Card 3 -->
+            <article class="job-card">
+                <div class="company-header">
+                    <h3 class="company-name">DataFlow Systems</h3>
+                    <span class="course-tag" style="position: static; background: #10b981;">Internship</span>
+                </div>
+                <div class="job-details">
+                    <div class="detail-item">
+                        <span class="detail-label">Location</span>
+                        <span class="detail-value">Remote/Pune</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Stipend</span>
+                        <span class="detail-value">25k / Month</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Batch</span>
+                        <span class="detail-value">2026</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Gender</span>
+                        <span class="detail-value">Any</span>
+                    </div>
+                </div>
+                <h4 style="font-size: 0.9rem; margin-bottom: 0.5rem; font-weight: 600;">Requirements:</h4>
+                <ul class="requirements-list">
+                    <li>Basic Programming Knowledge</li>
+                    <li>Willingness to learn</li>
+                    <li>Available for 6 months</li>
+                </ul>
+                <a href="apply.html" class="btn btn-primary" style="width: 100%; text-decoration: none;">Apply Now</a>
+            </article>
+        </section>
+    </main>
+
+    <script src="scripts/main.js"></script>
+    <script src="scripts/nav.js"></script>
+</body>
+
+</html>

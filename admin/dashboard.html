@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - LearnMore Admin</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="../user/styles/main.css">
+    <link rel="stylesheet" href="styles/admin.css">
+    <!-- Fonts & Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Using Boxicons for icons as they are clean -->
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+    <div class="admin-container">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <a href="#" class="logo gradient-text">LearnMore Admin</a>
+            </div>
+
+            <nav class="sidebar-menu">
+                <a href="dashboard.html" class="menu-item active">
+                    <i class='bx bxs-dashboard'></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="manage-courses.html" class="menu-item">
+                    <i class='bx bxs-book-content'></i>
+                    <span>Manage Courses</span>
+                </a>
+                <a href="manage-live.html" class="menu-item">
+                    <i class='bx bxs-video'></i>
+                    <span>Manage Live Classes</span>
+                </a>
+                <a href="manage-quiz.html" class="menu-item">
+                    <i class='bx bxs-brain'></i>
+                    <span>Manage Quiz</span>
+                </a>
+                <a href="manage-practice.html" class="menu-item">
+                    <i class='bx bxs-terminal'></i>
+                    <span>Manage Practice</span>
+                </a>
+                <a href="manage-company.html" class="menu-item">
+                    <i class='bx bxs-buildings'></i>
+                    <span>Company Questions</span>
+                </a>
+                <a href="manage-doubts.html" class="menu-item">
+                    <i class='bx bxs-message-rounded-dots'></i>
+                    <span>Manage Doubts</span>
+                </a>
+                <a href="manage-placements.html" class="menu-item">
+                    <i class='bx bxs-graduation'></i>
+                    <span>Manage Placements</span>
+                </a>
+
+            </nav>
+
+            <div class="sidebar-footer">
+                <a href="#" class="menu-item" id="logoutBtn">
+                    <i class='bx bx-log-out'></i>
+                    <span>Logout</span>
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Top Header -->
+            <header class="top-header">
+                <div class="header-left">
+                    <button class="toggle-sidebar" id="sidebarToggle">
+                        <i class='bx bx-menu'></i>
+                    </button>
+                    <!-- Mobile Logo placeholder if needed -->
+                </div>
+
+                <div class="header-right">
+                    <button class="btn btn-outline" style="padding: 0.5rem;" onclick="toggleTheme()">
+                        <i class='bx bx-moon'></i>
+                    </button>
+                    <div class="admin-profile">
+                        <div class="admin-info">
+                            <span class="admin-name">Administrator</span>
+                            <span class="admin-role">Super Admin</span>
+                        </div>
+                        <a href="profile.html" class="avatar" style="text-decoration:none; color:white;">
+                            AD
+                        </a>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Dashboard Content -->
+            <div class="content-wrapper fade-in">
+                <div class="page-header">
+                    <h1 class="page-title">Dashboard Overview</h1>
+                    <p class="text-secondary">Welcome back, here's what's happening via your platform.</p>
+                </div>
+
+                <!-- Stats Cards -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class='bx bxs-user-account'></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="totalStudents">0</h3>
+                            <p>Total Students</p>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class='bx bxs-videos'></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="totalCourses">0</h3>
+                            <p>Total Courses</p>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class='bx bxs-video-recording'></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="totalLive">0</h3>
+                            <p>Live Classes</p>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class='bx bxs-help-circle'></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="pendingDoubts">0</h3>
+                            <p>Pending Doubts</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Charts Area -->
+                <div class="charts-grid">
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <h3>Student Growth</h3>
+                        </div>
+                        <canvas id="growthChart"></canvas>
+                    </div>
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <h3>Activity Distribution</h3>
+                        </div>
+                        <canvas id="activityChart"></canvas>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <script src="scripts/admin-utils.js"></script>
+    <script src="scripts/dashboard.js"></script>
+</body>
+
+</html>

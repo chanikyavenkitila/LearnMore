@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile - LearnMore</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/home.css">
+    <style>
+        .profile-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .profile-avatar-large {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 3rem;
+            font-weight: 700;
+            margin: 0 auto 1.5rem;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .profile-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .stat-card {
+            padding: 1.5rem;
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--accent-primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .label {
+            font-weight: 600;
+            color: var(--text-secondary);
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar glass">
+        <a href="home.html" class="nav-brand gradient-text">LearnMore</a>
+        <button class="mobile-menu-btn">☰</button>
+        <div class="nav-links">
+            <a href="home.html" class="nav-item home">Home</a>
+            <a href="courses.html" class="nav-item">Courses</a>
+            <a href="quiz.html" class="nav-item">Quiz</a>
+            <a href="practice.html" class="nav-item">Practice</a>
+            <a href="placement.html" class="nav-item">Placement</a>
+            <a href="doubts.html" class="nav-item">Doubts</a>
+            <a href="company.html" class="nav-item">Company Questions</a>
+            <a href="live-classes.html" class="nav-item">Live Classes</a>
+            <a href="compiler.html" class="nav-item">Compiler</a>
+        </div>
+        <div class="nav-actions">
+            <button id="themeToggle" class="theme-toggle">☀️</button>
+            <a href="profile.html" class="profile-avatar active" title="My Profile">C</a>
+            <a href="index.html" class="btn btn-outline logout-btn"
+                style="padding: 0.5rem 1rem; font-size: 0.875rem;">Logout</a>
+        </div>
+    </nav>
+
+    <main class="container main-content">
+        <div class="profile-header fade-in">
+            <div class="profile-avatar-large">C</div>
+            <h1 style="font-size: 2rem; margin-bottom: 0.5rem;">Chanikya</h1>
+            <p style="color: var(--text-secondary);">Student • Joined Jan 2026</p>
+        </div>
+
+        <section class="profile-grid fade-in" style="animation-delay: 0.2s;">
+            <!-- Personal Info -->
+            <div class="glass" style="padding: 2rem; border-radius: 1rem;">
+                <h3 class="section-title" style="margin-bottom: 1.5rem; font-size: 1.5rem;">Personal Information</h3>
+                <div class="input-group">
+                    <span class="label">Full Name</span>
+                    <input type="text" class="input-field" value="Chanikya" readonly>
+                </div>
+                <div class="input-group">
+                    <span class="label">Email Address</span>
+                    <input type="email" class="input-field" value="chanikya@example.com" readonly>
+                </div>
+                <div class="input-group">
+                    <span class="label">Phone Number</span>
+                    <input type="text" class="input-field" value="+91 98765 43210" readonly>
+                </div>
+                <a href="edit-profile.html" class="btn btn-primary">Edit Profile</a>
+            </div>
+
+            <!-- Stats -->
+            <div style="display: flex; flex-direction: column; gap: 2rem;">
+                <div class="glass stat-card fade-in" style="border-radius: 1rem;">
+                    <div class="stat-value">3</div>
+                    <p style="color: var(--text-secondary);">Courses Enrolled</p>
+                </div>
+                <div class="glass stat-card fade-in" style="border-radius: 1rem;">
+                    <div class="stat-value">85%</div>
+                    <p style="color: var(--text-secondary);">Average Quiz Score</p>
+                </div>
+                <div class="glass stat-card fade-in" style="border-radius: 1rem;">
+                    <div class="stat-value">12</div>
+                    <p style="color: var(--text-secondary);">Hours Spent Learning</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="scripts/main.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const savedProfile = JSON.parse(localStorage.getItem('userProfile'));
+            if (savedProfile) {
+                // Update Header
+                if (savedProfile.name) document.querySelector('.profile-header h1').textContent = savedProfile.name;
+
+                // Update Avatar
+                if (savedProfile.avatar) {
+                    const bigAvatar = document.querySelector('.profile-avatar-large');
+                    bigAvatar.style.backgroundImage = `url(${savedProfile.avatar})`;
+                    bigAvatar.style.backgroundSize = 'cover';
+                    bigAvatar.style.backgroundPosition = 'center';
+                    bigAvatar.textContent = ''; // remove initial
+
+                    // Update Navbar Avatar if present
+                    const navAvatar = document.querySelector('.profile-avatar.active');
+                    if (navAvatar) {
+                        navAvatar.style.backgroundImage = `url(${savedProfile.avatar})`;
+                        navAvatar.style.backgroundSize = 'cover';
+                        navAvatar.style.backgroundPosition = 'center';
+                        navAvatar.textContent = '';
+                    }
+                }
+
+                // Update Fields
+                const inputs = document.querySelectorAll('.input-field');
+                if (savedProfile.name) inputs[0].value = savedProfile.name;
+                if (savedProfile.email) inputs[1].value = savedProfile.email;
+                if (savedProfile.phone) inputs[2].value = savedProfile.phone;
+            }
+        });
+    </script>
+</body>
+
+</html>

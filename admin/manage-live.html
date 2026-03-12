@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Live Classes - LearnMore Admin</title>
+    <!-- Styles -->
+    <link rel="stylesheet" href="../user/styles/main.css">
+    <link rel="stylesheet" href="styles/admin.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+</head>
+
+<body>
+    <div class="admin-container">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <a href="dashboard.html" class="logo gradient-text">LearnMore Admin</a>
+            </div>
+
+            <nav class="sidebar-menu">
+                <a href="dashboard.html" class="menu-item">
+                    <i class='bx bxs-dashboard'></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="manage-courses.html" class="menu-item">
+                    <i class='bx bxs-book-content'></i>
+                    <span>Manage Courses</span>
+                </a>
+                <a href="manage-live.html" class="menu-item active">
+                    <i class='bx bxs-video'></i>
+                    <span>Manage Live Classes</span>
+                </a>
+                <a href="manage-quiz.html" class="menu-item">
+                    <i class='bx bxs-brain'></i>
+                    <span>Manage Quiz</span>
+                </a>
+                <a href="manage-practice.html" class="menu-item">
+                    <i class='bx bxs-terminal'></i>
+                    <span>Manage Practice</span>
+                </a>
+                <a href="manage-company.html" class="menu-item">
+                    <i class='bx bxs-buildings'></i>
+                    <span>Company Questions</span>
+                </a>
+                <a href="manage-doubts.html" class="menu-item">
+                    <i class='bx bxs-message-rounded-dots'></i>
+                    <span>Manage Doubts</span>
+                </a>
+                <a href="manage-placements.html" class="menu-item">
+                    <i class='bx bxs-graduation'></i>
+                    <span>Manage Placements</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <a href="#" class="menu-item" id="logoutBtn">
+                    <i class='bx bx-log-out'></i>
+                    <span>Logout</span>
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="top-header">
+                <div class="header-left">
+                    <button class="toggle-sidebar" id="sidebarToggle">
+                        <i class='bx bx-menu'></i>
+                    </button>
+                </div>
+                <div class="header-right">
+                    <!-- Drawing Board - Trainer Only -->
+                    <a href="https://excalidraw.com/" target="_blank" class="btn btn-outline"
+                        style="padding: 0.5rem; text-decoration: none; display: inline-flex; align-items: center; gap: 0.4rem;"
+                        title="Open Drawing Board (Trainer Only)">
+                        <i class='bx bx-pencil' style="font-size: 1.2rem;"></i>
+                        <span style="font-size: 0.8rem; font-weight: 600;">Board</span>
+                    </a>
+                    <button class="btn btn-outline" style="padding: 0.5rem;" onclick="toggleTheme()">
+                        <i class='bx bx-moon'></i>
+                    </button>
+                    <div class="admin-profile">
+                        <div class="admin-info">
+                            <span class="admin-name">Administrator</span>
+                        </div>
+                        <a href="profile.html" class="avatar" style="text-decoration:none; color:white;">AD</a>
+                    </div>
+                </div>
+            </header>
+
+            <div class="content-wrapper fade-in">
+                <div class="page-header">
+                    <h1 class="page-title">Manage Live Classes</h1>
+                    <button class="btn btn-primary" onclick="openModal()">
+                        <i class='bx bx-plus'></i> Add New Class
+                    </button>
+                    <!-- Alternatively we can have the form visible directly as per requirement "Form to add live class" -->
+                </div>
+
+                <!-- Add Class Form Section -->
+                <div class="card glass mb-4" style="padding: 1.5rem; margin-bottom: 2rem;">
+                    <h3 style="margin-bottom: 1rem;">Schedule New Class</h3>
+                    <form id="addLiveClassForm">
+                        <input type="hidden" id="editIndex"> <!-- Hidden field for edit mode -->
+                        <div class="grid-2-col" style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                            <div class="input-group">
+                                <label class="input-label">Class Title</label>
+                                <input type="text" id="classTitle" class="input-field" required
+                                    placeholder="e.g. Advanced Java Concepts">
+                            </div>
+                            <div class="input-group">
+                                <label class="input-label">Instructor Name</label>
+                                <input type="text" id="instructorName" class="input-field" required
+                                    placeholder="e.g. John Doe">
+                            </div>
+                        </div>
+
+                        <div class="grid-2-col" style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                            <div class="input-group">
+                                <label class="input-label">Date</label>
+                                <input type="date" id="classDate" class="input-field" required>
+                            </div>
+                            <div class="input-group">
+                                <label class="input-label">Time</label>
+                                <input type="time" id="classTime" class="input-field" required>
+                            </div>
+                        </div>
+
+                        <div class="grid-2-col" style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                            <div class="input-group">
+                                <label class="input-label">Meeting Link</label>
+                                <input type="url" id="meetingLink" class="input-field" required
+                                    placeholder="https://zoom.us/...">
+                            </div>
+                            <div class="input-group">
+                                <label class="input-label">Recording Link (Optional)</label>
+                                <input type="url" id="recordingLink" class="input-field"
+                                    placeholder="https://youtube.com/...">
+                            </div>
+                        </div>
+
+                        <div style="text-align: right;">
+                            <button type="button" class="btn btn-outline" id="cancelBtn"
+                                style="margin-right: 0.5rem; display: none;">Cancel</button>
+                            <button type="submit" class="btn btn-primary" id="saveBtn">Schedule Class</button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Live Classes List -->
+                <h3 style="margin-bottom: 1rem;">Upcoming & Recent Classes</h3>
+                <div class="live-classes-grid" id="liveClassesList"
+                    style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.5rem;">
+                    <!-- Cards will be injected here -->
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="scripts/admin-utils.js"></script>
+    <script src="scripts/manage-live.js"></script>
+</body>
+
+</html>

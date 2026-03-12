@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login - LearnMore</title>
+    <!-- Reuse Main Styles -->
+    <link rel="stylesheet" href="../user/styles/main.css">
+    <link rel="stylesheet" href="../user/styles/home.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+
+    <style>
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            overflow: hidden;
+        }
+
+        /* Ambient Background Effects */
+        .ambient-light {
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(59, 130, 246, 0.15) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .light-1 {
+            top: -100px;
+            left: -100px;
+        }
+
+        .light-2 {
+            bottom: -100px;
+            right: -100px;
+            background: radial-gradient(circle, rgba(139, 92, 246, 0.15) 0%, transparent 70%);
+        }
+
+        .login-card {
+            width: 100%;
+            max-width: 400px;
+            padding: 2.5rem;
+            position: relative;
+            z-index: 10;
+        }
+
+        .brand-logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 2rem;
+            display: block;
+        }
+
+        .login-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .input-wrapper {
+            position: relative;
+        }
+
+        .input-field {
+            padding-left: 2.5rem;
+            /* Space for left icon */
+        }
+
+        .input-icon {
+            position: absolute;
+            left: 0.75rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-secondary);
+            font-size: 1.25rem;
+        }
+
+        .toggle-password {
+            position: absolute;
+            right: 0.75rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-secondary);
+            cursor: pointer;
+            font-size: 1.25rem;
+            transition: color 0.3s ease;
+        }
+
+        .toggle-password:hover {
+            color: var(--text-primary);
+        }
+
+        .form-footer {
+            margin-top: 1.5rem;
+            text-align: center;
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="ambient-light light-1"></div>
+    <div class="ambient-light light-2"></div>
+
+    <div class="glass login-card fade-in">
+        <h1 class="brand-logo gradient-text">LearnMore Admin</h1>
+
+        <form class="login-form" id="loginForm">
+            <div class="input-group">
+                <label class="input-label">Email Address</label>
+                <div class="input-wrapper">
+                    <i class='bx bx-envelope input-icon'></i>
+                    <input type="email" id="email" class="input-field" placeholder="admin@learnmore.com" required>
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label class="input-label">Password</label>
+                <div class="input-wrapper">
+                    <i class='bx bx-lock-alt input-icon'></i>
+                    <input type="password" id="password" class="input-field" placeholder="••••••••" required>
+                    <i class='bx bx-show toggle-password' id="togglePassword"></i>
+                </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width: 100%;">
+                Login to Dashboard
+            </button>
+        </form>
+
+        <div class="form-footer">
+            <p>Protected System. Authorized Personnel Only.</p>
+        </div>
+    </div>
+
+    <script src="scripts/admin-utils.js"></script>
+    <script src="scripts/login.js"></script>
+</body>
+
+</html>

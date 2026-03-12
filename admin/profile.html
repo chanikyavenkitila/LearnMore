@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Profile - LearnMore Admin</title>
+    <!-- Styles -->
+    <link rel="stylesheet" href="../user/styles/main.css">
+    <link rel="stylesheet" href="styles/admin.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+</head>
+
+<body>
+    <div class="admin-container">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <a href="dashboard.html" class="logo gradient-text">LearnMore Admin</a>
+            </div>
+
+            <nav class="sidebar-menu">
+                <a href="dashboard.html" class="menu-item">
+                    <i class='bx bxs-dashboard'></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="manage-courses.html" class="menu-item">
+                    <i class='bx bxs-book-content'></i>
+                    <span>Manage Courses</span>
+                </a>
+                <a href="manage-practice.html" class="menu-item">
+                    <i class='bx bxs-terminal'></i>
+                    <span>Manage Practice</span>
+                </a>
+                <a href="manage-live.html" class="menu-item">
+                    <i class='bx bxs-video'></i>
+                    <span>Manage Live Classes</span>
+                </a>
+                <!-- ... other items ... -->
+                <a href="manage-placements.html" class="menu-item">
+                    <i class='bx bxs-graduation'></i>
+                    <span>Manage Placements</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <a href="#" class="menu-item" id="logoutBtn">
+                    <i class='bx bx-log-out'></i>
+                    <span>Logout</span>
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="top-header">
+                <div class="header-left">
+                    <button class="toggle-sidebar" id="sidebarToggle">
+                        <i class='bx bx-menu'></i>
+                    </button>
+                    <a href="dashboard.html" class="btn btn-outline" style="border:none; color: var(--text-secondary);">
+                        <i class='bx bx-arrow-back'></i> Back
+                    </a>
+                </div>
+                <!-- ... -->
+            </header>
+
+            <div class="content-wrapper fade-in">
+                <div class="page-header">
+                    <h1 class="page-title">Admin Profile</h1>
+                </div>
+
+                <div class="card glass" style="max-width: 600px; padding: 2rem;">
+                    <div style="display: flex; align-items: center; gap: 2rem; margin-bottom: 2rem;">
+                        <div class="avatar" style="width: 100px; height: 100px; font-size: 2rem;"
+                            id="profileAvatarPreview">AD</div>
+                        <div>
+                            <h2 id="profileNameDisplay">Administrator</h2>
+                            <p style="color: var(--text-secondary);">admin@learnmore.com</p>
+                        </div>
+                    </div>
+
+                    <form id="profileForm">
+                        <div class="input-group">
+                            <label class="input-label">Display Name</label>
+                            <input type="text" id="adminName" class="input-field" placeholder="e.g. Venue Manager"
+                                required>
+                        </div>
+
+                        <div class="input-group">
+                            <label class="input-label">Profile Initials</label>
+                            <input type="text" id="adminInitials" class="input-field" placeholder="e.g. VM"
+                                maxlength="2" required>
+                        </div>
+
+                        <div style="margin-top: 1.5rem; text-align: right;">
+                            <button type="submit" class="btn btn-primary">Save Changes</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="scripts/admin-utils.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            checkAuth();
+            loadAdminProfile();
+
+            // Populate Form
+            const profile = JSON.parse(localStorage.getItem('adminProfile') || '{}');
+            document.getElementById('adminName').value = profile.name || 'Administrator';
+            document.getElementById('adminInitials').value = profile.initials || 'AD';
+
+            // Sidebar
+            const toggleBtn = document.getElementById('sidebarToggle');
+            const sidebar = document.getElementById('sidebar');
+            if (toggleBtn && sidebar) {
+                toggleBtn.addEventListener('click', () => sidebar.classList.toggle('active'));
+            }
+
+            // Form Submit
+            const form = document.getElementById('profileForm');
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+
+                const name = document.getElementById('adminName').value;
+                const initials = document.getElementById('adminInitials').value;
+
+                const newProfile = { name, initials };
+                localStorage.setItem('adminProfile', JSON.stringify(newProfile));
+
+                showToast('Profile Updated!', 'success');
+                loadAdminProfile(); // Update header immediately
+
+                // Update preview
+                document.getElementById('profileNameDisplay').innerText = name;
+                document.getElementById('profileAvatarPreview').innerText = initials;
+            });
+        });
+    </script>
+</body>
+
+</html>

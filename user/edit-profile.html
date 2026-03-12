@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Profile - LearnMore</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/home.css">
+</head>
+
+<body>
+    <nav class="navbar glass">
+        <a href="home.html" class="nav-brand gradient-text">LearnMore</a>
+        <button class="mobile-menu-btn">☰</button>
+        <div class="nav-links">
+            <a href="courses.html" class="nav-item">Courses</a>
+            <a href="practice.html" class="nav-item">Practice</a>
+            <a href="placement.html" class="nav-item">Placement</a>
+            <a href="doubts.html" class="nav-item">Doubts</a>
+            <a href="company.html" class="nav-item">Company Questions</a>
+            <a href="live-classes.html" class="nav-item">Live Classes</a>
+            <a href="compiler.html" class="nav-item">Compiler</a>
+        </div>
+        <div class="nav-actions">
+            <button id="themeToggle" class="theme-toggle">☀️</button>
+            <a href="profile.html" class="profile-avatar active" title="My Profile">C</a>
+            <a href="logout.html" class="btn btn-outline logout-btn">Logout</a>
+        </div>
+    </nav>
+
+    <main class="container main-content"
+        style="display: flex; align-items: center; justify-content: center; min-height: calc(100vh - 100px);">
+        <div class="auth-container" style="width: 100%; max-width: 600px;">
+            <div class="glass auth-card fade-in">
+                <h2 class="section-title" style="margin-bottom: 2rem; text-align: center;">Edit Profile</h2>
+
+                <form id="editProfileForm">
+                    <div style="text-align: center; margin-bottom: 2rem;">
+                        <div class="profile-avatar" id="avatarPreview"
+                            style="width: 80px; height: 80px; font-size: 2rem; margin: 0 auto; cursor: pointer; background-size: cover; background-position: center; display: flex; align-items: center; justify-content: center; overflow: hidden;">
+                            <span>C</span>
+                        </div>
+                        <input type="file" id="photoInput" accept="image/*" style="display: none;">
+                        <button type="button" id="changePhotoBtn"
+                            style="background: none; border: none; font-size: 0.875rem; color: var(--accent-primary); margin-top: 0.5rem; cursor: pointer; text-decoration: underline;">
+
+                        </button>
+                    </div>
+
+                    <div class="input-group">
+                        <label class="input-label">Full Name</label>
+                        <input type="text" id="fullName" class="input-field" value="Chanikya">
+                    </div>
+                    <div class="input-group">
+                        <label class="input-label">Email Address</label>
+                        <input type="email" id="email" class="input-field" value="chanikya@example.com">
+                    </div>
+                    <div class="input-group">
+                        <label class="input-label">Phone Number</label>
+                        <input type="tel" id="phone" class="input-field" value="+91 98765 43210">
+                    </div>
+                    <div class="input-group">
+                        <label class="input-label">Bio</label>
+                        <textarea class="input-field" rows="3">Passionate learner.</textarea>
+                    </div>
+
+                    <div style="display: flex; gap: 1rem; margin-top: 2rem;">
+                        <a href="profile.html" class="btn btn-outline" style="flex: 1;">Cancel</a>
+                        <button type="submit" class="btn btn-primary" style="flex: 1;">Save Changes</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <script src="scripts/main.js"></script>
+    <script src="scripts/main.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Load existing data
+            const savedProfile = JSON.parse(localStorage.getItem('userProfile')) || {};
+
+            if (savedProfile.name) document.getElementById('fullName').value = savedProfile.name;
+            if (savedProfile.email) document.getElementById('email').value = savedProfile.email;
+            if (savedProfile.phone) document.getElementById('phone').value = savedProfile.phone;
+            if (savedProfile.bio) document.querySelector('textarea.input-field').value = savedProfile.bio;
+
+            // Load Avatar
+            if (savedProfile.avatar) {
+                const avatar = document.getElementById('avatarPreview');
+                avatar.style.backgroundImage = `url(${savedProfile.avatar})`;
+                avatar.querySelector('span').style.display = 'none';
+            }
+
+            // Photo Upload
+            const photoInput = document.getElementById('photoInput');
+            const changePhotoBtn = document.getElementById('changePhotoBtn');
+            const avatarPreview = document.getElementById('avatarPreview');
+
+            changePhotoBtn.addEventListener('click', () => photoInput.click());
+            avatarPreview.addEventListener('click', () => photoInput.click());
+
+            photoInput.addEventListener('change', (e) => {
+                const file = e.target.files[0];
+                if (file) {
+                    const reader = new FileReader();
+                    reader.onload = (e) => {
+                        const result = e.target.result;
+                        avatarPreview.style.backgroundImage = `url(${result})`;
+                        avatarPreview.querySelector('span').style.display = 'none';
+                    };
+                    reader.readAsDataURL(file);
+                }
+            });
+
+            // Save Form
+            document.getElementById('editProfileForm').addEventListener('submit', (e) => {
+                e.preventDefault();
+                const btn = e.target.querySelector('button[type="submit"]');
+                const originalText = btn.textContent;
+                btn.textContent = 'Saving...';
+                btn.disabled = true;
+
+                // Capture Data
+                const profileData = {
+                    name: document.getElementById('fullName').value,
+                    email: document.getElementById('email').value,
+                    phone: document.getElementById('phone').value,
+                    bio: document.querySelector('textarea.input-field').value,
+                    avatar: avatarPreview.style.backgroundImage.slice(5, -2) // Extract URL from url("...")
+                };
+
+                // Remove avatar if it's empty or invalid
+                if (profileData.avatar === 'non' || profileData.avatar === '') delete profileData.avatar;
+
+                // Save to Storage
+                localStorage.setItem('userProfile', JSON.stringify(profileData));
+
+                setTimeout(() => {
+                    window.location.href = 'profile.html';
+                }, 800);
+            });
+        });
+    </script>
+</body>
+
+</html>

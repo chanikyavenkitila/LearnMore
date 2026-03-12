@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Course Player - LearnMore</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/home.css">
+    <link rel="stylesheet" href="styles/course-player.css">
+</head>
+
+<body>
+    <!-- Navbar (Consistent) -->
+    <nav class="navbar glass">
+        <a href="home.html" class="nav-brand gradient-text">LearnMore</a>
+        <button class="mobile-menu-btn">☰</button>
+        <div class="nav-links">
+            <a href="home.html" class="nav-item">Home</a>
+            <a href="courses.html" class="nav-item">Courses</a>
+            <a href="quiz.html" class="nav-item">Quiz</a>
+            <a href="practice.html" class="nav-item">Practice</a>
+            <a href="placement.html" class="nav-item">Placement</a>
+            <a href="doubts.html" class="nav-item">Doubts</a>
+            <a href="company.html" class="nav-item">Company Questions</a>
+            <a href="live-classes.html" class="nav-item">Live Classes</a>
+            <a href="compiler.html" class="nav-item">Compiler</a>
+        </div>
+        <div class="nav-actions">
+            <button id="themeToggle" class="theme-toggle">☀️</button>
+            <a href="profile.html" class="profile-avatar active" title="My Profile">C</a>
+        </div>
+    </nav>
+
+    <!-- Player Layout -->
+    <div class="player-layout">
+        <!-- Main Video Area -->
+        <main class="video-section">
+            <div class="video-container">
+                <!-- Using a placeholder video or iframe -->
+                <video id="mainVideo" class="video-player" controls
+                    poster="https://images.unsplash.com/photo-1587620962725-abab7fe55159?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80">
+                    <source src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4"
+                        type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+            </div>
+
+            <div class="video-info">
+                <h1 id="lessonTitle" class="video-title">Course Introduction</h1>
+
+                <div class="video-meta">
+                    <div class="instructor-badge">
+                        <div class="avatar-small">JD</div>
+                        <span>John Doe</span>
+                    </div>
+                    <span>•</span>
+                    <span>Updated Sept 2025</span>
+                    <span>•</span>
+                    <span class="badge badge-primary">Full Stack</span>
+                </div>
+
+                <div class="player-tabs">
+                    <button class="tab-btn active">Overview</button>
+                    <button class="tab-btn">Q&A</button>
+                    <button class="tab-btn">Notes</button>
+                    <button class="tab-btn">Reviews</button>
+                </div>
+
+                <div class="tab-content">
+                    <h3 style="margin-bottom: 1rem;">About this lesson</h3>
+                    <p style="color: var(--text-secondary); line-height: 1.6;">
+                        Welcome to the Full Stack Web Development course! In this introductory lesson, we'll go over the
+                        course curriculum, the technologies we'll be learning (HTML, CSS, JS, React, Node), and how to
+                        get the most out of your learning journey.
+                    </p>
+                </div>
+            </div>
+        </main>
+
+        <!-- Sidebar Content -->
+        <aside class="course-sidebar">
+            <div class="sidebar-header">
+                <h2 class="sidebar-title">Course Content</h2>
+                <div class="course-progress">
+                    <span>8 Modules</span>
+                    <span>•</span>
+                    <span>42h 15m</span>
+                </div>
+            </div>
+
+            <div id="courseContent" class="sidebar-content">
+                <!-- Content injected via JS -->
+            </div>
+        </aside>
+    </div>
+
+    <script src="scripts/main.js"></script>
+    <script src="scripts/course-player.js"></script>
+</body>
+
+</html>
