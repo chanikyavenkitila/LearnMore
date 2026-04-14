@@ -45,7 +45,7 @@
     <main class="container main-content">
         <!-- Hero Section -->
         <section class="hero-section fade-in">
-            <h1 class="hero-title">Welcome back, Chanikya!</h1>
+            <h1 class="hero-title">Welcome back, <span id="welcomeUserName">...</span>!</h1>
             <p class="hero-subtitle">Continue where you left off or start a new learning adventure today.</p>
         </section>
 
@@ -56,63 +56,9 @@
                 <a href="courses.html" class="link">View All</a>
             </div>
 
-            <div class="course-grid">
-                <!-- Course Card 1 -->
-                <article class="course-card glass" onclick="window.location.href='course-player.html'"
-                    style="cursor: pointer;">
-                    <div class="course-image">
-                        <img src="https://images.unsplash.com/photo-1547658719-da2b51169166?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
-                            alt="Web Dev" style="width: 100%; height: 100%; object-fit: cover;">
-                        <span class="course-tag">In Progress</span>
-                    </div>
-                    <div class="course-content">
-                        <h3 class="course-title">Full Stack Web Development</h3>
-                        <p class="course-desc">Master HTML, CSS, JavaScript, React, and Node.js to build modern web
-                            applications.</p>
-                        <div class="course-meta">
-                            <span>42 Lessons</span>
-                            <span>85% Complete</span>
-                        </div>
-                    </div>
-                </article>
-
-                <!-- Course Card 2 -->
-                <article class="course-card glass" onclick="window.location.href='course-player.html'"
-                    style="cursor: pointer;">
-                    <div class="course-image">
-                        <img src="https://images.unsplash.com/photo-1555949963-ff9fe0c870eb?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
-                            alt="DSA" style="width: 100%; height: 100%; object-fit: cover;">
-                        <span class="course-tag">New</span>
-                    </div>
-                    <div class="course-content">
-                        <h3 class="course-title">Data Structures & Algorithms</h3>
-                        <p class="course-desc">Ace your coding interviews with our comprehensive DSA course in
-                            Java/Python.</p>
-                        <div class="course-meta">
-                            <span>60 Lessons</span>
-                            <span>10% Complete</span>
-                        </div>
-                    </div>
-                </article>
-
-                <!-- Course Card 3 -->
-                <article class="course-card glass" onclick="window.location.href='course-player.html'"
-                    style="cursor: pointer;">
-                    <div class="course-image">
-                        <img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
-                            alt="System Design" style="width: 100%; height: 100%; object-fit: cover;">
-                        <span class="course-tag">Featured</span>
-                    </div>
-                    <div class="course-content">
-                        <h3 class="course-title">System Design Mastery</h3>
-                        <p class="course-desc">Learn how to design scalable systems from scratch. Perfect for senior
-                            roles.</p>
-                        <div class="course-meta">
-                            <span>25 Lessons</span>
-                            <span>0% Complete</span>
-                        </div>
-                    </div>
-                </article>
+            <!-- Courses will be injected dynamically from DB here -->
+            <div class="course-grid" id="homeCourseGrid">
+                <p style="color:var(--text-secondary);text-align:center;grid-column:1/-1">Loading your courses...</p>
             </div>
         </section>
 
@@ -146,6 +92,47 @@
 
     <script src="scripts/main.js"></script>
     <script src="scripts/nav.js"></script>
+    <script src="scripts/session.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            const user = getCurrentUser();
+            if (!user) return;
+
+            // Show welcome name
+            document.getElementById('welcomeUserName').textContent = user.name;
+
+            // Update nav avatar
+            const avatar = document.querySelector('.profile-avatar');
+            if (avatar) avatar.textContent = user.name.charAt(0).toUpperCase();
+
+            // Load enrolled courses from backend
+            const enrollments = await loadUserEnrollments();
+            const grid = document.getElementById('homeCourseGrid');
+
+            if (!enrollments || enrollments.length === 0) {
+                grid.innerHTML = '<p style="color:var(--text-secondary);text-align:center;grid-column:1/-1">You are not enrolled in any courses yet. <a href="courses.html" class="link">Browse Courses</a></p>';
+                return;
+            }
+
+            grid.innerHTML = enrollments.map(e => {
+                const c = e.course || {};
+                const img = c.thumbnailUrl || 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=500&auto=format&fit=crop&q=60';
+                const progress = e.progress || 0;
+                return `
+                    <article class="course-card glass" style="cursor:pointer;" onclick="window.location.href='course-player.html'">
+                        <div class="course-image">
+                            <img src="${img}" alt="${c.title}" style="width:100%;height:100%;object-fit:cover;">
+                            <span class="course-tag">${progress > 0 ? progress + '% Done' : 'Enrolled'}</span>
+                        </div>
+                        <div class="course-content">
+                            <h3 class="course-title">${c.title || 'Course'}</h3>
+                            <p class="course-desc">${(c.description || '').substring(0, 80)}...</p>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+        });
+    </script>
 </body>
 
 </html>

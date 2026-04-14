@@ -84,85 +84,14 @@
             <p class="hero-subtitle">Top questions asked in recent interviews at FAANG and others.</p>
         </section>
 
-        <section class="fade-in" style="animation-delay: 0.2s;">
-            <!-- Question 1 -->
-            <article class="question-card">
-                <div style="margin-bottom: 1rem;">
-                    <span class="company-tag">GOOGLE</span>
-                    <span class="company-tag">AMAZON</span>
-                </div>
-                <h3 style="font-size: 1.5rem; font-weight: 700; margin-bottom: 0.5rem;">Longest Substring Without
-                    Repeating Characters</h3>
-                <p style="color: var(--text-secondary); margin-bottom: 1rem;">Given a string s, find the length of the
-                    longest substring without repeating characters.</p>
-
-                <div class="sample-io">
-                    <div>
-                        <h4 style="font-size: 0.875rem; margin-bottom: 0.5rem;">Sample Input 1</h4>
-                        <div class="code-block">s = "abcabcbb"</div>
-                    </div>
-                    <div>
-                        <h4 style="font-size: 0.875rem; margin-bottom: 0.5rem;">Sample Output 1</h4>
-                        <div class="code-block">3</div>
-                    </div>
-                </div>
-
-                <div class="sample-io">
-                    <div>
-                        <h4 style="font-size: 0.875rem; margin-bottom: 0.5rem;">Sample Input 2</h4>
-                        <div class="code-block">s = "bbbbb"</div>
-                    </div>
-                    <div>
-                        <h4 style="font-size: 0.875rem; margin-bottom: 0.5rem;">Sample Output 2</h4>
-                        <div class="code-block">1</div>
-                    </div>
-                </div>
-
-                <div style="text-align: right; margin-top: 1.5rem;">
-                    <a href="compiler.html?id=group_anagrams" class="btn btn-primary">Solve Now ➜</a>
-                </div>
-            </article>
-
-            <!-- Question 2 -->
-            <article class="question-card">
-                <div style="margin-bottom: 1rem;">
-                    <span class="company-tag">MICROSOFT</span>
-                    <span class="company-tag">NETFLIX</span>
-                </div>
-                <h3 style="font-size: 1.5rem; font-weight: 700; margin-bottom: 0.5rem;">Group Anagrams</h3>
-                <p style="color: var(--text-secondary); margin-bottom: 1rem;">Given an array of strings strs, group the
-                    anagrams together. You can return the answer in any order.</p>
-
-                <div class="sample-io">
-                    <div>
-                        <h4 style="font-size: 0.875rem; margin-bottom: 0.5rem;">Sample Input 1</h4>
-                        <div class="code-block">strs = ["eat","tea","tan","ate","nat","bat"]</div>
-                    </div>
-                    <div>
-                        <h4 style="font-size: 0.875rem; margin-bottom: 0.5rem;">Sample Output 1</h4>
-                        <div class="code-block">[["bat"],["nat","tan"],["ate","eat","tea"]]</div>
-                    </div>
-                </div>
-
-                <div class="sample-io">
-                    <div>
-                        <h4 style="font-size: 0.875rem; margin-bottom: 0.5rem;">Sample Input 2</h4>
-                        <div class="code-block">strs = [""]</div>
-                    </div>
-                    <div>
-                        <h4 style="font-size: 0.875rem; margin-bottom: 0.5rem;">Sample Output 2</h4>
-                        <div class="code-block">[[""]]</div>
-                    </div>
-                </div>
-                <div style="text-align: right; margin-top: 1.5rem;">
-                    <a href="compiler.html?id=group_anagrams" class="btn btn-primary">Solve Now ➜</a>
-                </div>
-
-            </article>
+        <section class="fade-in" id="companyQuestionsList" style="animation-delay: 0.2s;">
+            <p style="text-align:center; color: var(--text-secondary);">Loading company questions...</p>
         </section>
     </main>
 
     <script src="scripts/main.js"></script>
+    <script src="scripts/api.js"></script>
+    <script src="scripts/company.js"></script>
     <script src="scripts/nav.js"></script>
 </body>
 

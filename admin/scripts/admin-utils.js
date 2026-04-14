@@ -11,36 +11,17 @@ const ADMIN_CREDENTIALS = {
 
 // Check Authentication
 function checkAuth() {
-    const isLoggedIn = localStorage.getItem('adminLoggedIn');
-    const currentPath = window.location.pathname;
-
-    if (!isLoggedIn && !currentPath.includes('admin-login.html')) {
-        window.location.href = 'admin-login.html';
-    }
-    // Removed auto-redirect to dashboard so user can see login page if they navigate there explicitly
+    // Disabled: Handled natively by Spring Security
 }
 
 // Login Function
 function login(email, password) {
-    if (email === ADMIN_CREDENTIALS.email && password === ADMIN_CREDENTIALS.password) {
-        localStorage.setItem('adminLoggedIn', 'true');
-        showToast('Login Successful!', 'success');
-        setTimeout(() => {
-            window.location.href = 'dashboard.html';
-        }, 1000);
-        return true;
-    } else {
-        showToast('Invalid Credentials. Please try again.', 'error');
-        return false;
-    }
+    // Disabled: Handled natively by Spring Security
 }
 
 // Logout Function
 function logout() {
-    if (confirm('Are you sure you want to logout?')) {
-        localStorage.removeItem('adminLoggedIn');
-        window.location.href = 'admin-login.html';
-    }
+    // Disabled: Handled natively by Spring Security
 }
 
 // Toast Notification

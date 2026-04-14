@@ -84,9 +84,9 @@
 
     <main class="container main-content">
         <div class="profile-header fade-in">
-            <div class="profile-avatar-large">C</div>
-            <h1 style="font-size: 2rem; margin-bottom: 0.5rem;">Chanikya</h1>
-            <p style="color: var(--text-secondary);">Student • Joined Jan 2026</p>
+            <div class="profile-avatar-large" id="profileAvatar">?</div>
+            <h1 style="font-size:2rem;margin-bottom:0.5rem;" id="profileName">Loading...</h1>
+            <p style="color:var(--text-secondary);" id="profileRole">Student</p>
         </div>
 
         <section class="profile-grid fade-in" style="animation-delay: 0.2s;">
@@ -109,55 +109,57 @@
             </div>
 
             <!-- Stats -->
-            <div style="display: flex; flex-direction: column; gap: 2rem;">
-                <div class="glass stat-card fade-in" style="border-radius: 1rem;">
-                    <div class="stat-value">3</div>
-                    <p style="color: var(--text-secondary);">Courses Enrolled</p>
+            <div style="display:flex;flex-direction:column;gap:2rem;">
+                <div class="glass stat-card fade-in" style="border-radius:1rem;">
+                    <div class="stat-value" id="enrolledCount">-</div>
+                    <p style="color:var(--text-secondary);">Courses Enrolled</p>
                 </div>
-                <div class="glass stat-card fade-in" style="border-radius: 1rem;">
-                    <div class="stat-value">85%</div>
-                    <p style="color: var(--text-secondary);">Average Quiz Score</p>
-                </div>
-                <div class="glass stat-card fade-in" style="border-radius: 1rem;">
-                    <div class="stat-value">12</div>
-                    <p style="color: var(--text-secondary);">Hours Spent Learning</p>
+                <div class="glass stat-card fade-in" style="border-radius:1rem;">
+                    <div class="stat-value" id="doubtCount">-</div>
+                    <p style="color:var(--text-secondary);">Doubts Asked</p>
                 </div>
             </div>
         </section>
     </main>
 
     <script src="scripts/main.js"></script>
+    <script src="scripts/session.js"></script>
     <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            const savedProfile = JSON.parse(localStorage.getItem('userProfile'));
-            if (savedProfile) {
-                // Update Header
-                if (savedProfile.name) document.querySelector('.profile-header h1').textContent = savedProfile.name;
+        document.addEventListener('DOMContentLoaded', async () => {
+            const user = getCurrentUser();
+            if (!user) return;
 
-                // Update Avatar
-                if (savedProfile.avatar) {
-                    const bigAvatar = document.querySelector('.profile-avatar-large');
-                    bigAvatar.style.backgroundImage = `url(${savedProfile.avatar})`;
-                    bigAvatar.style.backgroundSize = 'cover';
-                    bigAvatar.style.backgroundPosition = 'center';
-                    bigAvatar.textContent = ''; // remove initial
+            // Set avatar and name from session immediately
+            document.getElementById('profileAvatar').textContent = user.name.charAt(0).toUpperCase();
+            document.getElementById('profileName').textContent = user.name;
+            document.getElementById('profileRole').textContent = user.role || 'Student';
 
-                    // Update Navbar Avatar if present
-                    const navAvatar = document.querySelector('.profile-avatar.active');
-                    if (navAvatar) {
-                        navAvatar.style.backgroundImage = `url(${savedProfile.avatar})`;
-                        navAvatar.style.backgroundSize = 'cover';
-                        navAvatar.style.backgroundPosition = 'center';
-                        navAvatar.textContent = '';
-                    }
-                }
-
-                // Update Fields
+            // Fetch full profile from backend
+            const profile = await loadUserProfile();
+            if (profile) {
                 const inputs = document.querySelectorAll('.input-field');
-                if (savedProfile.name) inputs[0].value = savedProfile.name;
-                if (savedProfile.email) inputs[1].value = savedProfile.email;
-                if (savedProfile.phone) inputs[2].value = savedProfile.phone;
+                if (inputs[0]) inputs[0].value = profile.name || '';
+                if (inputs[1]) inputs[1].value = profile.email || '';
+                if (inputs[2]) inputs[2].value = profile.phone || 'Not provided';
+                
+                if (profile.avatar) {
+                    const avatar = document.getElementById('profileAvatar');
+                    avatar.style.backgroundImage = `url(${profile.avatar})`;
+                    avatar.style.backgroundSize = 'cover';
+                    avatar.style.backgroundPosition = 'center';
+                    avatar.textContent = '';
+                }
+                
+                if (profile.name) document.getElementById('profileName').textContent = profile.name;
             }
+
+            // Load enrollment count
+            const enrollments = await loadUserEnrollments();
+            document.getElementById('enrolledCount').textContent = enrollments ? enrollments.length : 0;
+
+            // Load doubts count
+            const doubts = await loadUserDoubts();
+            document.getElementById('doubtCount').textContent = doubts ? doubts.length : 0;
         });
     </script>
 </body>

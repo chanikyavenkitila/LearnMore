@@ -21,16 +21,18 @@ document.addEventListener('DOMContentLoaded', () => {
     cancelBtn.addEventListener('click', resetForm);
 });
 
-function loadQuestions() {
+async function loadQuestions() {
     const tableBody = document.getElementById('quizTableBody');
-    const questions = JSON.parse(localStorage.getItem('quizQuestions') || '[]');
+    tableBody.innerHTML = '<tr><td colspan="4" style="text-align:center; color: var(--text-secondary);">Loading...</td></tr>';
 
-    tableBody.innerHTML = '';
+    try {
+        const questions = await apiFetch('GET', '/quiz/questions');
+        tableBody.innerHTML = '';
 
-    if (questions.length === 0) {
-        tableBody.innerHTML = '<tr><td colspan="3" style="text-align:center; color: var(--text-secondary);">No questions added yet.</td></tr>';
-        return;
-    }
+        if (!questions || questions.length === 0) {
+            tableBody.innerHTML = '<tr><td colspan="4" style="text-align:center; color: var(--text-secondary);">No questions added yet.</td></tr>';
+            return;
+        }
 
     questions.forEach((q, index) => {
         const row = document.createElement('tr');
@@ -47,24 +49,28 @@ function loadQuestions() {
         row.innerHTML = `
             <td>
                 <div style="font-weight: 500;">${shortQ}</div>
+                <div style="font-size: 0.8rem; color: var(--text-secondary);">${q.category || 'general'}</div>
             </td>
             <td>
                 <span class="status-badge status-success">${correctText}</span>
             </td>
             <td style="text-align: right;">
-                <button onclick="editQuestion(${index})" class="btn btn-outline" style="padding: 0.25rem 0.5rem; border:none;">
+                <button onclick="editQuestion(${q.id})" class="btn btn-outline" style="padding: 0.25rem 0.5rem; border:none; display:none;">
                     <i class='bx bx-edit'></i>
                 </button>
-                <button onclick="deleteQuestion(${index})" class="btn btn-outline" style="padding: 0.25rem 0.5rem; border:none; color: #ef4444;">
+                <button onclick="deleteQuestion(${q.id})" class="btn btn-outline" style="padding: 0.25rem 0.5rem; border:none; color: #ef4444;">
                     <i class='bx bx-trash'></i>
                 </button>
             </td>
         `;
         tableBody.appendChild(row);
     });
+    } catch (e) {
+        tableBody.innerHTML = '<tr><td colspan="4" style="text-align:center; color: #ef4444;">Failed to load. Is backend running?</td></tr>';
+    }
 }
 
-function saveQuestion() {
+async function saveQuestion() {
     const question = document.getElementById('questionText').value;
     const opt1 = document.getElementById('option1').value;
     const opt2 = document.getElementById('option2').value;
@@ -72,22 +78,18 @@ function saveQuestion() {
     const opt4 = document.getElementById('option4').value;
     const correct = document.getElementById('correctOption').value;
     const explanation = document.getElementById('explanation').value;
-    const editIndex = document.getElementById('editIndex').value;
+    const category = document.getElementById('category').value;
 
-    const newQ = { question, opt1, opt2, opt3, opt4, correct, explanation };
-    let questions = JSON.parse(localStorage.getItem('quizQuestions') || '[]');
+    const newQ = { question, opt1, opt2, opt3, opt4, correct, explanation, category };
 
-    if (editIndex !== '') {
-        questions[editIndex] = newQ;
-        showToast('Question updated successfully!', 'success');
-    } else {
-        questions.push(newQ);
+    try {
+        await apiFetch('POST', '/quiz/questions', newQ);
         showToast('Question added successfully!', 'success');
+        resetForm();
+        loadQuestions();
+    } catch(err) {
+        showToast('Failed to save question: ' + err.message, 'error');
     }
-
-    localStorage.setItem('quizQuestions', JSON.stringify(questions));
-    resetForm();
-    loadQuestions();
 }
 
 function editQuestion(index) {
@@ -109,13 +111,15 @@ function editQuestion(index) {
     window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
-function deleteQuestion(index) {
-    if (confirm('Delete this question?')) {
-        let questions = JSON.parse(localStorage.getItem('quizQuestions') || '[]');
-        questions.splice(index, 1);
-        localStorage.setItem('quizQuestions', JSON.stringify(questions));
-        showToast('Question deleted.', 'info');
-        loadQuestions();
+async function deleteQuestion(id) {
+    if (confirm('Delete this question from database?')) {
+        try {
+            await apiFetch('DELETE', `/quiz/questions/${id}`);
+            showToast('Question deleted.', 'info');
+            loadQuestions();
+        } catch(err) {
+            showToast('Delete failed: ' + err.message, 'error');
+        }
     }
 }
 

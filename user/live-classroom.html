@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title id="pageTitle">Live Classroom - LearnMore</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <style>
+        *, *::before, *::after { box-sizing: border-box; }
+        body {
+            margin: 0; font-family: 'Inter', sans-serif;
+            background: #0f172a; color: #f1f5f9;
+            height: 100vh; overflow: hidden;
+            display: flex; flex-direction: column;
+        }
+        /* ── Top Bar ── */
+        .topbar {
+            height: 56px; background: rgba(15,23,42,0.95);
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+            display: flex; align-items: center;
+            justify-content: space-between; padding: 0 1.5rem;
+            flex-shrink: 0; z-index: 100;
+        }
+        .topbar-left { display: flex; align-items: center; gap: 1rem; }
+        .topbar-title { font-size: 1rem; font-weight: 700; }
+        .live-dot { width: 8px; height: 8px; background: #ef4444; border-radius: 50%; animation: blink 1.2s infinite; }
+        @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.3} }
+        .topbar-right { display: flex; align-items: center; gap: 0.5rem; }
+        .tb-btn {
+            display: flex; align-items: center; gap: 0.4rem;
+            padding: 0.4rem 0.85rem; border: 1px solid rgba(255,255,255,0.12);
+            border-radius: 0.5rem; background: rgba(255,255,255,0.05);
+            color: #f1f5f9; font-size: 0.82rem; font-weight: 500;
+            cursor: pointer; transition: all 0.2s; white-space: nowrap;
+        }
+        .tb-btn:hover { background: rgba(255,255,255,0.12); }
+        .tb-btn.active { background: #6366f1; border-color: #6366f1; }
+        .tb-btn.danger { background: rgba(239,68,68,0.15); border-color: rgba(239,68,68,0.4); color: #ef4444; }
+        .tb-btn.danger:hover { background: #ef4444; color: #fff; }
+
+        /* ── Main Layout ── */
+        .classroom-body {
+            display: flex; flex: 1; overflow: hidden; position: relative;
+        }
+
+        /* ── Video Panel ── */
+        .video-panel {
+            flex: 1; display: flex; flex-direction: column;
+            position: relative; background: #000; overflow: hidden;
+        }
+        #jitsiContainer { flex: 1; width: 100%; border: none; }
+
+        /* ── Drawing Board Panel ── */
+        .board-panel {
+            display: none; width: 50%;
+            flex-direction: column; background: #fff;
+            border-left: 2px solid #6366f1;
+        }
+        .board-panel.visible { display: flex; }
+        .board-header {
+            background: #1e293b; padding: 0.6rem 1rem;
+            display: flex; justify-content: space-between; align-items: center;
+            font-size: 0.85rem; font-weight: 600; flex-shrink: 0;
+        }
+        #excalidrawFrame { flex: 1; border: none; }
+
+        /* ── Waiting screen ── */
+        .waiting-screen {
+            position: absolute; inset: 0; z-index: 20;
+            display: flex; flex-direction: column;
+            align-items: center; justify-content: center;
+            background: #0f172a; gap: 1.5rem; text-align: center;
+        }
+        .waiting-icon { font-size: 4rem; }
+        .waiting-title { font-size: 1.75rem; font-weight: 800; }
+        .waiting-sub { color: #94a3b8; font-size: 0.95rem; max-width: 420px; }
+        .pulse-ring {
+            width: 80px; height: 80px; border-radius: 50%;
+            background: rgba(99,102,241,0.2); display: flex; align-items: center; justify-content: center;
+            animation: pulse 2s ease-in-out infinite;
+        }
+        @keyframes pulse { 0%,100%{transform:scale(1)} 50%{transform:scale(1.12)} }
+        .pulse-inner { font-size: 2.5rem; }
+
+        .start-btn {
+            padding: 1rem 3rem; font-size: 1.1rem; font-weight: 700;
+            border-radius: 999px; border: none; cursor: pointer;
+            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+            color: #fff; box-shadow: 0 8px 30px rgba(99,102,241,0.4);
+            transition: all 0.3s; letter-spacing: 0.3px;
+        }
+        .start-btn:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(99,102,241,0.5); }
+        .start-btn.join { background: linear-gradient(135deg,#10b981,#059669); box-shadow: 0 8px 30px rgba(16,185,129,0.4); }
+        .start-btn.join:hover { box-shadow: 0 12px 40px rgba(16,185,129,0.5); }
+
+        .info-chips { display: flex; gap: 0.75rem; flex-wrap: wrap; justify-content: center; margin-top: 0.5rem; }
+        .chip {
+            display: inline-flex; align-items: center; gap: 0.4rem;
+            background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.12);
+            border-radius: 999px; padding: 0.3rem 0.8rem; font-size: 0.8rem;
+        }
+    </style>
+</head>
+<body>
+
+<!-- Top Control Bar -->
+<div class="topbar">
+    <div class="topbar-left">
+        <div class="live-dot" id="liveDotIndicator"></div>
+        <div class="topbar-title" id="classroomTitle">Live Classroom</div>
+    </div>
+    <div class="topbar-right">
+        <button class="tb-btn" id="toggleBoardBtn" onclick="toggleBoard()">
+            <i class='bx bx-pencil'></i> Drawing Board
+        </button>
+        <button class="tb-btn" id="muteVideoBtn" onclick="toggleMuteVideo()" style="display:none">
+            <i class='bx bx-video'></i> Cam On
+        </button>
+        <button class="tb-btn danger" onclick="leaveClassroom()">
+            <i class='bx bx-phone-off'></i> Leave Class
+        </button>
+    </div>
+</div>
+
+<!-- Main Body -->
+<div class="classroom-body" id="classroomBody">
+
+    <!-- Video Panel -->
+    <div class="video-panel" id="videoPanel">
+        <!-- Waiting / Lobby Screen -->
+        <div class="waiting-screen" id="waitingScreen">
+            <div class="pulse-ring"><div class="pulse-inner" id="waitingIcon">📡</div></div>
+            <div class="waiting-title" id="waitingTitle">Ready to Start?</div>
+            <div class="waiting-sub" id="waitingSub">Click below to launch the live session. Your students will be able to see and hear you.</div>
+            <div class="info-chips" id="infoChips">
+                <span class="chip">🎤 Microphone on</span>
+                <span class="chip">📷 Camera on</span>
+                <span class="chip">🔐 Secure room</span>
+            </div>
+            <button class="start-btn" id="mainActionBtn" onclick="launchJitsi()">🔴 Start Class</button>
+        </div>
+
+        <!-- Jitsi iframe injected here after launch -->
+        <div id="jitsiContainer" style="display:none; flex:1; height:100%;"></div>
+    </div>
+
+    <!-- Drawing Board Panel (Excalidraw) -->
+    <div class="board-panel" id="boardPanel">
+        <div class="board-header">
+            <span>✏️ Shared Drawing Board (Excalidraw)</span>
+            <button onclick="toggleBoard()" style="background:none;border:none;color:#94a3b8;cursor:pointer;font-size:1.2rem;">✕</button>
+        </div>
+        <iframe id="excalidrawFrame" src="https://excalidraw.com/" title="Excalidraw Drawing Board"></iframe>
+    </div>
+</div>
+
+<script>
+    // ── Read URL Params ───────────────────────────────────────────────────────
+    const params     = new URLSearchParams(window.location.search);
+    const roomName   = params.get('room') || 'LearnMore-Room-' + Math.random().toString(36).slice(2, 8);
+    const classTitle = params.get('title') || 'Live Class';
+    const role       = params.get('role') || 'student'; // 'trainer' | 'student'
+
+    // ── Setup UI ─────────────────────────────────────────────────────────────
+    document.getElementById('pageTitle').textContent = classTitle + ' — Live';
+    document.getElementById('classroomTitle').textContent = classTitle;
+
+    if (role === 'student') {
+        document.getElementById('waitingIcon').textContent = '🎓';
+        document.getElementById('waitingTitle').textContent = 'Ready to Join?';
+        document.getElementById('waitingSub').textContent =
+            'Click below to join the live session. You will see and hear your trainer.';
+        document.getElementById('mainActionBtn').textContent = '▶ Join Live Class';
+        document.getElementById('mainActionBtn').classList.add('join');
+    }
+
+    // ── Jitsi Launch ─────────────────────────────────────────────────────────
+    let isLaunched = false;
+
+    function launchJitsi() {
+        if (isLaunched) return;
+        isLaunched = true;
+
+        const waiting = document.getElementById('waitingScreen');
+        const container = document.getElementById('jitsiContainer');
+        const btn = document.getElementById('mainActionBtn');
+
+        btn.textContent = 'Launching...'; btn.disabled = true;
+
+        // Build Jitsi URL with config
+        const displayName = role === 'trainer'
+            ? (localStorage.getItem('userName') || 'Trainer')
+            : (localStorage.getItem('userName') || 'Student');
+
+        const encodedRoom = encodeURIComponent(roomName);
+        const jitsiUrl = `https://meet.jit.si/${encodedRoom}#userInfo.displayName="${encodeURIComponent(displayName)}"&config.prejoinPageEnabled=false&config.startWithVideoMuted=false&config.startWithAudioMuted=false`;
+
+        container.style.display = 'block';
+        container.innerHTML = `
+            <iframe
+                id="jitsiIframe"
+                src="${jitsiUrl}"
+                allow="camera; microphone; fullscreen; display-capture; autoplay"
+                style="width:100%; height:100%; border:none;"
+                title="Live Class - ${classTitle}">
+            </iframe>`;
+
+        // Fade out waiting screen
+        waiting.style.transition = 'opacity 0.5s';
+        waiting.style.opacity = '0';
+        setTimeout(() => { waiting.style.display = 'none'; }, 500);
+
+        // Show camera toggle button
+        document.getElementById('muteVideoBtn').style.display = 'flex';
+    }
+
+    // ── Drawing Board Toggle ──────────────────────────────────────────────────
+    let boardVisible = false;
+
+    function toggleBoard() {
+        boardVisible = !boardVisible;
+        const panel  = document.getElementById('boardPanel');
+        const btn    = document.getElementById('toggleBoardBtn');
+
+        panel.classList.toggle('visible', boardVisible);
+        btn.classList.toggle('active', boardVisible);
+        btn.innerHTML = boardVisible
+            ? `<i class='bx bx-x'></i> Close Board`
+            : `<i class='bx bx-pencil'></i> Drawing Board`;
+    }
+
+    // ── Leave Class ───────────────────────────────────────────────────────────
+    function leaveClassroom() {
+        if (confirm('Are you sure you want to leave the live class?')) {
+            if (role === 'trainer') {
+                window.location.href = '../admin/manage-live.html';
+            } else {
+                window.location.href = 'live-classes.html';
+            }
+        }
+    }
+
+    // Placeholder camera toggle (Jitsi has its own controls)
+    function toggleMuteVideo() { /* Jitsi iframe controls this internally */ }
+
+    // Auto-launch for trainer clicking start (optional: wait for manual click)
+</script>
+</body>
+</html>

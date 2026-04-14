@@ -21,31 +21,71 @@ document.addEventListener('DOMContentLoaded', () => {
     loginTab.addEventListener('click', () => switchTab('login'));
     registerTab.addEventListener('click', () => switchTab('register'));
 
-    // Form Submissions
-    const forms = document.querySelectorAll('form');
-    forms.forEach(form => {
-        form.addEventListener('submit', (e) => {
-            e.preventDefault();
-            // Simulate login/register success
-            const btn = form.querySelector('button[type="submit"]');
-            const originalText = btn.textContent;
+    // --- Backend API Integration ---
+    const API_BASE = 'http://localhost:8082/api/auth';
 
-            btn.textContent = 'Processing...';
-            btn.disabled = true;
+    loginForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const formData = new FormData(loginForm);
+        const email = formData.get('username'); // Maps to the email/username field
+        const password = formData.get('password');
 
-            setTimeout(() => {
-                // Show success popup
-                showPopup(
-                    '🎉 Registration Successful! Welcome to LearnMore.',
-                    'success',
-                    10000
-                );
+        try {
+            const response = await fetch(`${API_BASE}/login`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ email, password })
+            });
+            const data = await response.json();
+            
+            if (response.ok && data.success) {
+                localStorage.setItem('currentUser', JSON.stringify(data));
+                localStorage.setItem('token', data.token);
+                localStorage.setItem('userEmail', email);       // ← for doubts filtering
+                localStorage.setItem('userName', data.name);    // ← for display
 
-                // Delay redirect to let user see popup
-                setTimeout(() => {
+                if (data.role === 'ADMIN') {
+                    window.location.href = '../admin/dashboard.html';
+                } else if (data.name && data.name.toLowerCase() === 'chanikya') {
+                    window.location.href = 'dashboard.html';
+                } else {
                     window.location.href = 'home.html';
-                }, 3000); // Wait 3 seconds before redirect (popup stays on screen if we didn't redirect, but redirect clears it)
-            }, 1000);
-        });
+                }
+            } else {
+                alert('Login failed: ' + data.message);
+            }
+        } catch (error) {
+            console.error('Login error:', error);
+            alert('Failed to connect to the backend server. Is it running on port 8082?');
+        }
+    });
+
+    registerForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const formData = new FormData(registerForm);
+        const name = formData.get('fullName');
+        const email = formData.get('email');
+        const password = formData.get('password');
+        const role = 'STUDENT'; // Defaulting registration to Student
+
+        try {
+            const response = await fetch(`${API_BASE}/register`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ name, email, password, role })
+            });
+            const data = await response.json();
+
+            if (response.ok && data.success) {
+                alert('Registration successful! You can now log in.');
+                switchTab('login');
+                registerForm.reset();
+            } else {
+                alert('Registration failed: ' + data.message);
+            }
+        } catch (error) {
+            console.error('Registration error:', error);
+            alert('Failed to connect to the backend server. Is it running on port 8082?');
+        }
     });
 });

@@ -1,63 +1,55 @@
-// Problem Database
-const PROBLEMS = {
-    "longest_substring": {
-        title: "Longest Substring Without Repeating Characters",
-        difficulty: "Medium",
-        description: `Given a string <code>s</code>, find the length of the <strong>longest substring</strong> without repeating characters.`,
-        examples: [
-            {
-                input: 's = "abcabcbb"',
-                output: '3',
-                explanation: 'The answer is "abc", with the length of 3.'
-            },
-            {
-                input: 's = "bbbbb"',
-                output: '1',
-                explanation: 'The answer is "b", with the length of 1.'
-            },
-            {
-                input: 's = "pwwkew"',
-                output: '3',
-                explanation: 'The answer is "wke", with the length of 3.'
-            }
-        ],
-        constraints: [
-            "0 <= s.length <= 5 * 10^4",
-            "s consists of English letters, digits, symbols and spaces."
-        ],
-        template: {
-            java: `class Solution {\n    public int lengthOfLongestSubstring(String s) {\n        \n    }\n}`,
-            python: `class Solution:\n    def lengthOfLongestSubstring(self, s: str) -> int:\n        pass`,
-            c: `int lengthOfLongestSubstring(char * s){\n\n}`,
-            cpp: `class Solution {\npublic:\n    int lengthOfLongestSubstring(string s) {\n        \n    }\n};`,
-            javascript: `/**\n * @param {string} s\n * @return {number}\n */\nvar lengthOfLongestSubstring = function(s) {\n    \n};`
-        }
-    },
-    "group_anagrams": {
-        title: "Group Anagrams",
-        difficulty: "Medium",
-        description: `Given an array of strings <code>strs</code>, group the <strong>anagrams</strong> together. You can return the answer in <strong>any order</strong>.`,
-        examples: [
-            {
-                input: 'strs = ["eat","tea","tan","ate","nat","bat"]',
-                output: '[["bat"],["nat","tan"],["ate","eat","tea"]]'
-            },
-            {
-                input: 'strs = [""]',
-                output: '[[""]]'
-            }
-        ],
-        constraints: [
-            "1 <= strs.length <= 10^4",
-            "0 <= strs[i].length <= 100",
-            "strs[i] consists of lowercase English letters."
-        ],
-        template: {
-            java: `class Solution {\n    public List<List<String>> groupAnagrams(String[] strs) {\n        \n    }\n}`,
-            python: `class Solution:\n    def groupAnagrams(self, strs: List[str]) -> List[List[str]]:\n        pass`
-        }
-    }
-};
+async function loadProblems() {
+    const problemList = document.getElementById('problemList');
+    if (!problemList) return;
 
-// Export for global use if module system matches, else attach to window
-window.PROBLEMS = PROBLEMS;
+    try {
+        const problems = await window.apiFetch('GET', '/practice');
+
+        if (!problems || problems.length === 0) {
+            problemList.innerHTML = '<p style="text-align:center; color: var(--text-secondary);">No practice problems found. Ask your admin to add some!</p>';
+            return;
+        }
+
+        problemList.innerHTML = problems.map(p => {
+            const diffClass = (p.difficulty || 'Easy').toLowerCase();
+            return `
+            <article class="question-card">
+                <div class="q-header">
+                    <div>
+                        <h3 class="q-title">${p.title}</h3>
+                        <span class="difficulty diff-${diffClass}">${p.difficulty || 'Easy'}</span>
+                    </div>
+                </div>
+                <p style="color: var(--text-secondary); margin-bottom: 1rem;">${p.description || ''}</p>
+
+                ${p.sampleInput || p.sampleOutput ? `
+                <div class="sample-io">
+                    ${p.sampleInput ? `
+                    <div>
+                        <h4 style="font-size: 0.875rem; margin-bottom: 0.5rem;">Sample Input</h4>
+                        <div class="code-block">${p.sampleInput}</div>
+                    </div>` : ''}
+                    ${p.sampleOutput ? `
+                    <div>
+                        <h4 style="font-size: 0.875rem; margin-bottom: 0.5rem;">Sample Output</h4>
+                        <div class="code-block">${p.sampleOutput}</div>
+                    </div>` : ''}
+                </div>` : ''}
+
+                <div style="text-align: right; margin-top: 1.5rem;">
+                    <a href="compiler.html" class="btn btn-primary" onclick="selectProblem(${JSON.stringify(p).replace(/"/g, '&quot;')})">Solve Now ➜</a>
+                </div>
+            </article>
+            `;
+        }).join('');
+    } catch (err) {
+        problemList.innerHTML = '<p style="text-align:center; color:red;">Failed to load problems. Make sure the backend is running.</p>';
+        console.error(err);
+    }
+}
+
+function selectProblem(p) {
+    localStorage.setItem('currentProblem', JSON.stringify(p));
+}
+
+document.addEventListener('DOMContentLoaded', loadProblems);

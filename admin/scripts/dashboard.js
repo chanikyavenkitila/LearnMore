@@ -1,121 +1,128 @@
 document.addEventListener('DOMContentLoaded', () => {
-    // Auth Check
     checkAuth();
 
-    // Sidebar Toggle Logic
     const toggleBtn = document.getElementById('sidebarToggle');
     const sidebar = document.getElementById('sidebar');
-
     if (toggleBtn && sidebar) {
-        toggleBtn.addEventListener('click', () => {
-            sidebar.classList.toggle('active');
-        });
+        toggleBtn.addEventListener('click', () => sidebar.classList.toggle('active'));
     }
-
-    // Close sidebar when clicking outside on mobile
     document.addEventListener('click', (e) => {
-        if (window.innerWidth <= 768) {
-            if (!sidebar.contains(e.target) && !toggleBtn.contains(e.target) && sidebar.classList.contains('active')) {
-                sidebar.classList.remove('active');
-            }
+        if (window.innerWidth <= 768 && sidebar &&
+            !sidebar.contains(e.target) && toggleBtn && !toggleBtn.contains(e.target) &&
+            sidebar.classList.contains('active')) {
+            sidebar.classList.remove('active');
         }
     });
 
-    // Load Statistics
     loadStats();
-
-    // Initialize Charts
     initCharts();
 });
 
-function loadStats() {
-    // 1. Total Students
-    // Try to get from 'users' key (if it exists from user app), otherwise default to 0 or a demo number
-    const users = JSON.parse(localStorage.getItem('users') || '[]');
-    // If no users found in localstorage, we show 0 to be accurate, or a placeholder if requested. 
-    // Given the user wants "functionality", showing 0 is better than a hardcoded static number if the system is empty.
-    const totalStudents = users.length > 0 ? users.length : 0;
-    document.getElementById('totalStudents').innerText = totalStudents;
-
-    // 2. Total Courses
-    const courses = JSON.parse(localStorage.getItem('courses') || '[]');
-    document.getElementById('totalCourses').innerText = courses.length;
-
-    // 3. Live Classes
-    const liveClasses = JSON.parse(localStorage.getItem('liveClasses') || '[]');
-    document.getElementById('totalLive').innerText = liveClasses.length;
-
-    // 4. Pending Doubts
-    const doubts = JSON.parse(localStorage.getItem('doubts') || '[]');
-    const pendingDoubts = doubts.filter(d => d.status === 'Pending').length;
-    document.getElementById('pendingDoubts').innerText = pendingDoubts;
+// ── Helper ──────────────────────────────────────────────────────────────────
+async function apiGet(endpoint) {
+    try {
+        const res = await fetch(`http://localhost:8082/api${endpoint}`);
+        if (!res.ok) return null;
+        return await res.json();
+    } catch { return null; }
 }
 
-function initCharts() {
-    const ctxGrowth = document.getElementById('growthChart').getContext('2d');
-    const ctxActivity = document.getElementById('activityChart').getContext('2d');
+function setStatCard(id, value, suffix = '') {
+    const el = document.getElementById(id);
+    if (el) el.innerText = (value !== null && value !== undefined) ? `${value}${suffix}` : '—';
+}
 
-    // Chart.js global config for dark mode/theme
+// ── Dynamic Stats ────────────────────────────────────────────────────────────
+async function loadStats() {
+    // Run all in parallel
+    const [users, courses, liveClasses, doubtCounts, placements, quizQuestions] = await Promise.all([
+        apiGet('/users'),
+        apiGet('/courses'),
+        apiGet('/liveclasses'),
+        apiGet('/doubts/count'),
+        apiGet('/placements'),
+        apiGet('/quiz/questions')
+    ]);
+
+    const studentCount = users ? users.filter(u => u.role === 'STUDENT').length : 0;
+    setStatCard('totalStudents', studentCount);
+    setStatCard('totalCourses', courses ? courses.length : 0);
+    setStatCard('totalLive', liveClasses ? liveClasses.length : 0);
+    const pending = doubtCounts ? doubtCounts.pending : 0;
+    setStatCard('pendingDoubts', pending);
+
+    // Additional stat cards (if exist)
+    setStatCard('totalPlacements', placements ? placements.length : 0);
+    setStatCard('totalQuizQ', quizQuestions ? quizQuestions.length : 0);
+
+    // Update chart with real data if possible
+    updateActivityChart(courses, quizQuestions, liveClasses, doubtCounts);
+}
+
+let activityChartInstance = null;
+
+function updateActivityChart(courses, quiz, live, doubtCounts) {
+    if (!activityChartInstance) return;
+    const c = courses ? courses.length : 0;
+    const q = quiz ? quiz.length : 0;
+    const l = live ? live.length : 0;
+    const d = doubtCounts ? Number(doubtCounts.total) : 0;
+    activityChartInstance.data.datasets[0].data = [q, c, l, d];
+    activityChartInstance.update();
+}
+
+// ── Charts ────────────────────────────────────────────────────────────────────
+function initCharts() {
+    const ctxGrowth  = document.getElementById('growthChart')?.getContext('2d');
+    const ctxActivity = document.getElementById('activityChart')?.getContext('2d');
+
     Chart.defaults.color = '#94a3b8';
     Chart.defaults.borderColor = 'rgba(148, 163, 184, 0.1)';
 
-    new Chart(ctxGrowth, {
-        type: 'line',
-        data: {
-            labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
-            datasets: [{
-                label: 'New Students',
-                data: [65, 78, 90, 115, 145, 180],
-                backgroundColor: 'rgba(59, 130, 246, 0.2)',
-                borderColor: '#3b82f6',
-                borderWidth: 2,
-                tension: 0.4,
-                fill: true
-            }]
-        },
-        options: {
-            responsive: true,
-            maintainAspectRatio: false,
-            plugins: {
-                legend: {
-                    display: false
-                }
+    if (ctxGrowth) {
+        new Chart(ctxGrowth, {
+            type: 'line',
+            data: {
+                labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+                datasets: [{
+                    label: 'Student Registrations',
+                    data: [5, 12, 18, 27, 38, 52],   // placeholder until real analytics added
+                    backgroundColor: 'rgba(99, 102, 241, 0.2)',
+                    borderColor: '#6366f1',
+                    borderWidth: 2,
+                    tension: 0.4,
+                    fill: true,
+                    pointBackgroundColor: '#6366f1'
+                }]
             },
-            scales: {
-                y: {
-                    beginAtZero: true
-                }
+            options: {
+                responsive: true, maintainAspectRatio: false,
+                plugins: { legend: { display: false } },
+                scales: { y: { beginAtZero: true } }
             }
-        }
-    });
+        });
+    }
 
-    new Chart(ctxActivity, {
-        type: 'doughnut',
-        data: {
-            labels: ['Quiz', 'Practice', 'Classes', 'Doubts'],
-            datasets: [{
-                data: [35, 25, 25, 15],
-                backgroundColor: [
-                    '#3b82f6', // blue
-                    '#8b5cf6', // purple
-                    '#22c55e', // green
-                    '#f59e0b'  // yellow
-                ],
-                borderWidth: 0
-            }]
-        },
-        options: {
-            responsive: true,
-            maintainAspectRatio: false,
-            plugins: {
-                legend: {
-                    position: 'bottom',
-                    labels: {
-                        usePointStyle: true,
-                        padding: 20
+    if (ctxActivity) {
+        activityChartInstance = new Chart(ctxActivity, {
+            type: 'doughnut',
+            data: {
+                labels: ['Quiz Questions', 'Courses', 'Live Classes', 'Doubts'],
+                datasets: [{
+                    data: [0, 0, 0, 0],  // populated by updateActivityChart()
+                    backgroundColor: ['#6366f1', '#3b82f6', '#22c55e', '#f59e0b'],
+                    borderWidth: 0
+                }]
+            },
+            options: {
+                responsive: true, maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'bottom',
+                        labels: { usePointStyle: true, padding: 20 }
                     }
                 }
             }
-        }
-    });
+        });
+    }
 }

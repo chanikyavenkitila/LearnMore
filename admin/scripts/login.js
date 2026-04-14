@@ -11,19 +11,37 @@ document.addEventListener('DOMContentLoaded', () => {
     const emailInput = document.getElementById('email');
     const passwordInput = document.getElementById('password');
 
-    loginForm.addEventListener('submit', (e) => {
+    // Handle login submission via JS instead of native form submit
+    loginForm.addEventListener('submit', async (e) => {
         e.preventDefault();
+        const email = emailInput.value;
+        const password = passwordInput.value;
 
-        const email = emailInput.value.trim();
-        const password = passwordInput.value.trim();
-
-        if (!email || !password) {
-            showToast('Please fill in all fields', 'info');
-            return;
+        try {
+            const response = await fetch('http://localhost:8082/api/auth/login', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ email, password })
+            });
+            const data = await response.json();
+            
+            if (response.ok && data.success) {
+                if (data.role === 'ADMIN') {
+                    alert('Admin Login successful!');
+                    localStorage.setItem('adminLoggedIn', 'true');
+                    localStorage.setItem('adminUser', JSON.stringify(data));
+                    localStorage.setItem('token', data.token); // Store JWT token for API auth later
+                    window.location.href = 'dashboard.html';
+                } else {
+                    alert('Access Denied: You are not an administrator.');
+                }
+            } else {
+                alert('Login failed: ' + data.message);
+            }
+        } catch (error) {
+            console.error('Login error:', error);
+            alert('Failed to connect to the backend server. Make sure the Spring Boot application is running.');
         }
-
-        // Use login function from admin-utils.js
-        login(email, password);
     });
 
     // Toggle Password Visibility

@@ -10,6 +10,33 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles/main.css">
     <link rel="stylesheet" href="styles/home.css">
+    <style>
+        .doubts-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; max-width: 1200px; margin: 0 auto; }
+        @media (max-width: 900px) { .doubts-layout { grid-template-columns: 1fr; } }
+        .doubt-card {
+            background: var(--bg-secondary); border: 1px solid var(--border-color);
+            border-radius: 1rem; padding: 1.25rem; margin-bottom: 1rem;
+            transition: border-color 0.2s;
+        }
+        .doubt-card:hover { border-color: var(--accent-primary); }
+        .doubt-question { font-weight: 600; margin-bottom: 0.5rem; color: var(--text-primary); }
+        .doubt-status-badge {
+            display: inline-block; padding: 0.2rem 0.6rem; border-radius: 999px;
+            font-size: 0.75rem; font-weight: 700; margin-bottom: 0.75rem;
+        }
+        .badge-pending { background: rgba(245,158,11,0.15); color: #f59e0b; border: 1px solid rgba(245,158,11,0.3); }
+        .badge-resolved { background: rgba(16,185,129,0.15); color: #10b981; border: 1px solid rgba(16,185,129,0.3); }
+        .doubt-reply {
+            background: rgba(99,102,241,0.07); border-left: 3px solid #6366f1;
+            border-radius: 0 0.5rem 0.5rem 0; padding: 0.75rem 1rem;
+            margin-top: 0.75rem; font-size: 0.9rem;
+        }
+        .doubt-reply .reply-from { font-weight: 700; color: #6366f1; font-size: 0.8rem; margin-bottom: 0.25rem; }
+        .empty-doubts { text-align: center; color: var(--text-secondary); padding: 3rem 0; }
+        .empty-doubts .empty-icon { font-size: 3rem; margin-bottom: 1rem; }
+        .section-heading { font-size: 1.3rem; font-weight: 700; margin-bottom: 1.25rem;
+            display: flex; align-items: center; gap: 0.5rem; }
+    </style>
 </head>
 
 <body>
@@ -30,88 +57,159 @@
         <div class="nav-actions">
             <button id="themeToggle" class="theme-toggle">☀️</button>
             <a href="profile.html" class="profile-avatar" title="My Profile">C</a>
-            <a href="index.html" class="btn btn-outline logout-btn"
-                style="padding: 0.5rem 1rem; font-size: 0.875rem;">Logout</a>
+            <a href="index.html" class="btn btn-outline logout-btn" style="padding: 0.5rem 1rem; font-size: 0.875rem;">Logout</a>
         </div>
     </nav>
 
     <main class="container main-content">
-        <div class="glass" style="max-width: 600px; margin: 4rem auto; padding: 2rem; border-radius: 1rem;">
-            <div style="text-align: center; margin-bottom: 2rem;">
-                <h1 class="hero-title" style="font-size: 2rem;">Ask a Doubt</h1>
-                <p class="hero-subtitle">Get help from our expert mentors.</p>
+        <section class="hero-section fade-in">
+            <h1 class="hero-title">Ask a Doubt</h1>
+            <p class="hero-subtitle">Submit your questions and get expert replies from your trainer.</p>
+        </section>
+
+        <div class="doubts-layout fade-in" style="animation-delay: 0.2s;">
+            <!-- LEFT: Submit Form -->
+            <div>
+                <div class="section-heading">📝 Submit a Doubt</div>
+                <div class="glass" style="padding: 2rem; border-radius: 1rem;">
+                    <form id="doubtForm" style="display: flex; flex-direction: column; gap: 1.5rem;">
+                        <!-- Category -->
+                        <div class="form-group">
+                            <label style="display: block; margin-bottom: 0.5rem; color: var(--text-secondary);">Select Category</label>
+                            <select id="doubtType" class="glass" style="width: 100%; padding: 0.75rem; border: 1px solid var(--border-color); border-radius: 0.5rem; color: var(--text-primary); background: transparent;">
+                                <option value="" disabled selected>Choose a category...</option>
+                                <option value="courses">Courses</option>
+                                <option value="placement">Placement</option>
+                                <option value="general">General</option>
+                                <option value="logical">Logical Reasoning</option>
+                                <option value="dsa">DSA / Problem Solving</option>
+                            </select>
+                        </div>
+
+                        <!-- Course/Trainer Select (shown only for courses) -->
+                        <div id="trainerSection" class="form-group" style="display: none;">
+                            <label style="display: block; margin-bottom: 0.5rem; color: var(--text-secondary);">Select Course & Trainer</label>
+                            <select id="trainerSelect" class="glass" style="width: 100%; padding: 0.75rem; border: 1px solid var(--border-color); border-radius: 0.5rem; color: var(--text-primary); background: transparent;">
+                                <option value="Full Stack - John Doe">Full Stack - John Doe</option>
+                                <option value="DSA - Jane Smith">DSA - Jane Smith</option>
+                                <option value="System Design - Bob Wilson">System Design - Bob Wilson</option>
+                            </select>
+                        </div>
+
+                        <!-- Message -->
+                        <div class="form-group">
+                            <label style="display: block; margin-bottom: 0.5rem; color: var(--text-secondary);">Your Question</label>
+                            <textarea id="questionText" required placeholder="Type your doubt here in detail..." class="glass"
+                                style="width: 100%; height: 140px; padding: 0.75rem; border: 1px solid var(--border-color); border-radius: 0.5rem; color: var(--text-primary); background: transparent; resize: vertical;"></textarea>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary" style="width: 100%;">Submit Doubt</button>
+                    </form>
+                </div>
             </div>
 
-            <form id="doubtForm" style="display: flex; flex-direction: column; gap: 1.5rem;">
-                <!-- Doubt Type -->
-                <div class="form-group">
-                    <label style="display: block; margin-bottom: 0.5rem; color: var(--text-secondary);">Select
-                        Category</label>
-                    <select id="doubtType" class="glass"
-                        style="width: 100%; padding: 0.75rem; border: 1px solid var(--border-color); border-radius: 0.5rem; color: var(--text-primary); background: transparent;">
-                        <option value="" disabled selected>Choose a category...</option>
-                        <option value="courses">Courses</option>
-                        <option value="placement">Placement</option>
-                        <option value="general">General</option>
-                        <option value="logical">Logical Reasoning</option>
-                    </select>
+            <!-- RIGHT: My Submitted Doubts -->
+            <div>
+                <div class="section-heading">💬 My Doubts & Replies</div>
+                <div id="myDoubtsList">
+                    <p style="text-align:center; color: var(--text-secondary);">Loading your doubts...</p>
                 </div>
-
-                <!-- Trainer/Course Select (Hidden by default) -->
-                <div id="trainerSection" class="form-group" style="display: none;">
-                    <label style="display: block; margin-bottom: 0.5rem; color: var(--text-secondary);">Select Course &
-                        Trainer</label>
-                    <select id="trainerSelect" class="glass"
-                        style="width: 100%; padding: 0.75rem; border: 1px solid var(--border-color); border-radius: 0.5rem; color: var(--text-primary); background: transparent;">
-                        <option value="web-john">Full Stack - John Doe</option>
-                        <option value="dsa-jane">DSA - Jane Smith</option>
-                        <option value="system-bob">System Design - Bob Wilson</option>
-                    </select>
-                </div>
-
-                <!-- Message -->
-                <div class="form-group">
-                    <label style="display: block; margin-bottom: 0.5rem; color: var(--text-secondary);">Your
-                        Question</label>
-                    <textarea required placeholder="Type your doubt here..." class="glass"
-                        style="width: 100%; height: 120px; padding: 0.75rem; border: 1px solid var(--border-color); border-radius: 0.5rem; color: var(--text-primary); background: transparent; resize: vertical;"></textarea>
-                </div>
-
-                <button type="submit" class="btn btn-primary" style="width: 100%;">Submit Doubt</button>
-            </form>
+            </div>
         </div>
-
-        <script>
-            const doubtType = document.getElementById('doubtType');
-            const trainerSection = document.getElementById('trainerSection');
-            const doubtForm = document.getElementById('doubtForm');
-
-            doubtType.addEventListener('change', (e) => {
-                if (e.target.value === 'courses') {
-                    trainerSection.style.display = 'block';
-                } else {
-                    trainerSection.style.display = 'none';
-                }
-            });
-
-            doubtForm.addEventListener('submit', (e) => {
-                e.preventDefault();
-                const btn = doubtForm.querySelector('button');
-                const originalText = btn.textContent;
-
-                btn.textContent = 'Sending...';
-                btn.disabled = true;
-
-                setTimeout(() => {
-                    showPopup('✅ Doubt submitted successfully! Our expert trainers will respond within 24 hours.', 'success');
-                    doubtForm.reset();
-                    trainerSection.style.display = 'none';
-                    btn.textContent = originalText;
-                    btn.disabled = false;
-                }, 1500);
-            });
-        </script>
     </main>
+
+    <script>
+        const doubtType = document.getElementById('doubtType');
+        const trainerSection = document.getElementById('trainerSection');
+        const doubtForm = document.getElementById('doubtForm');
+
+        doubtType.addEventListener('change', (e) => {
+            trainerSection.style.display = e.target.value === 'courses' ? 'block' : 'none';
+        });
+
+        doubtForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const questionText = document.getElementById('questionText').value.trim();
+            const type = doubtType.value;
+            const trainer = document.getElementById('trainerSelect').value;
+
+            let finalQuestion = questionText;
+            if (type === 'courses') finalQuestion = `[${trainer}] ${questionText}`;
+            else if (type) finalQuestion = `[${type.toUpperCase()}] ${questionText}`;
+
+            if (!finalQuestion) return;
+
+            const btn = doubtForm.querySelector('button[type="submit"]');
+            const orig = btn.textContent;
+            btn.textContent = 'Sending...'; btn.disabled = true;
+
+            // Get student info from localStorage
+            const studentEmail = localStorage.getItem('userEmail') || 'student@learnmore.com';
+            const studentName  = localStorage.getItem('userName') || 'Student';
+
+            try {
+                const res = await fetch('http://localhost:8082/api/doubts', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ question: finalQuestion, studentEmail, studentName, status: 'Pending' })
+                });
+                if (!res.ok) throw new Error('Server error');
+
+                if (typeof showPopup === 'function')
+                    showPopup('✅ Doubt submitted! Your trainer will reply shortly.', 'success');
+                else alert('✅ Doubt submitted!');
+
+                doubtForm.reset();
+                trainerSection.style.display = 'none';
+                loadMyDoubts(); // refresh list
+            } catch(err) {
+                alert('Failed to submit doubt. Is the backend running?');
+            } finally {
+                btn.textContent = orig; btn.disabled = false;
+            }
+        });
+
+        async function loadMyDoubts() {
+            const list = document.getElementById('myDoubtsList');
+            const studentEmail = localStorage.getItem('userEmail') || 'student@learnmore.com';
+
+            try {
+                const res = await fetch(`http://localhost:8082/api/doubts/my/${encodeURIComponent(studentEmail)}`);
+                const doubts = await res.json();
+
+                if (!doubts || doubts.length === 0) {
+                    list.innerHTML = `
+                        <div class="empty-doubts">
+                            <div class="empty-icon">🤔</div>
+                            <p>No doubts submitted yet.</p>
+                            <p style="font-size:0.85rem; margin-top:0.5rem;">Submit your first question on the left!</p>
+                        </div>`;
+                    return;
+                }
+
+                // Sort newest first
+                const sorted = doubts.sort((a, b) => b.id - a.id);
+                list.innerHTML = sorted.map(d => `
+                    <div class="doubt-card">
+                        <span class="doubt-status-badge ${d.status === 'Resolved' ? 'badge-resolved' : 'badge-pending'}">
+                            ${d.status === 'Resolved' ? '✅ Resolved' : '⏳ Pending'}
+                        </span>
+                        <div class="doubt-question">${d.question}</div>
+                        ${d.reply ? `
+                        <div class="doubt-reply">
+                            <div class="reply-from">🎓 Trainer's Reply</div>
+                            <div>${d.reply}</div>
+                        </div>` : `<div style="font-size:0.82rem; color:var(--text-secondary); margin-top:0.5rem;">⏳ Waiting for trainer reply...</div>`}
+                    </div>
+                `).join('');
+            } catch(err) {
+                list.innerHTML = '<p style="text-align:center;color:red;">Failed to load doubts.</p>';
+                console.error(err);
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', loadMyDoubts);
+    </script>
 
     <script src="scripts/popup.js"></script>
     <script src="scripts/main.js"></script>

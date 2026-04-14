@@ -77,29 +77,33 @@
         </div>
     </main>
 
-    <script src="scripts/main.js"></script>
-    <script src="scripts/main.js"></script>
+    <script src="scripts/session.js"></script>
     <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            // Load existing data
-            const savedProfile = JSON.parse(localStorage.getItem('userProfile')) || {};
+        document.addEventListener('DOMContentLoaded', async () => {
+            // Check auth immediately
+            const user = getCurrentUser();
+            if(!user) return;
+
+            // Load existing data from backend API
+            const savedProfile = await loadUserProfile() || {};
 
             if (savedProfile.name) document.getElementById('fullName').value = savedProfile.name;
-            if (savedProfile.email) document.getElementById('email').value = savedProfile.email;
+            if (savedProfile.email) document.getElementById('email').value = savedProfile.email; // Note: read-only logically, but let's prepopulate
             if (savedProfile.phone) document.getElementById('phone').value = savedProfile.phone;
             if (savedProfile.bio) document.querySelector('textarea.input-field').value = savedProfile.bio;
 
             // Load Avatar
+            const avatarPreview = document.getElementById('avatarPreview');
             if (savedProfile.avatar) {
-                const avatar = document.getElementById('avatarPreview');
-                avatar.style.backgroundImage = `url(${savedProfile.avatar})`;
-                avatar.querySelector('span').style.display = 'none';
+                avatarPreview.style.backgroundImage = `url(${savedProfile.avatar})`;
+                avatarPreview.querySelector('span').style.display = 'none';
+            } else if(savedProfile.name) {
+                avatarPreview.querySelector('span').textContent = savedProfile.name.charAt(0).toUpperCase();
             }
 
             // Photo Upload
             const photoInput = document.getElementById('photoInput');
             const changePhotoBtn = document.getElementById('changePhotoBtn');
-            const avatarPreview = document.getElementById('avatarPreview');
 
             changePhotoBtn.addEventListener('click', () => photoInput.click());
             avatarPreview.addEventListener('click', () => photoInput.click());
@@ -118,7 +122,7 @@
             });
 
             // Save Form
-            document.getElementById('editProfileForm').addEventListener('submit', (e) => {
+            document.getElementById('editProfileForm').addEventListener('submit', async (e) => {
                 e.preventDefault();
                 const btn = e.target.querySelector('button[type="submit"]');
                 const originalText = btn.textContent;
@@ -128,7 +132,6 @@
                 // Capture Data
                 const profileData = {
                     name: document.getElementById('fullName').value,
-                    email: document.getElementById('email').value,
                     phone: document.getElementById('phone').value,
                     bio: document.querySelector('textarea.input-field').value,
                     avatar: avatarPreview.style.backgroundImage.slice(5, -2) // Extract URL from url("...")
@@ -137,12 +140,17 @@
                 // Remove avatar if it's empty or invalid
                 if (profileData.avatar === 'non' || profileData.avatar === '') delete profileData.avatar;
 
-                // Save to Storage
-                localStorage.setItem('userProfile', JSON.stringify(profileData));
+                // Save to Backend API
+                const success = await updateUserProfile(profileData);
 
-                setTimeout(() => {
+                if(success) {
+                    alert('Profile updated successfully!');
                     window.location.href = 'profile.html';
-                }, 800);
+                } else {
+                    alert('Failed to update profile. Is the backend running?');
+                    btn.textContent = originalText;
+                    btn.disabled = false;
+                }
             });
         });
     </script>

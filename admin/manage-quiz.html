@@ -131,6 +131,18 @@
                                 </select>
                             </div>
                             <div class="input-group">
+                                <label class="input-label">Category</label>
+                                <select id="category" class="input-field" required>
+                                    <option value="java">Java</option>
+                                    <option value="python">Python</option>
+                                    <option value="dsa">DSA</option>
+                                    <option value="react">React</option>
+                                    <option value="javascript">JavaScript</option>
+                                    <option value="system">System Design</option>
+                                    <option value="game">Game Dev</option>
+                                </select>
+                            </div>
+                            <div class="input-group" style="grid-column: 1 / -1;">
                                 <label class="input-label">Explanation</label>
                                 <input type="text" id="explanation" class="input-field" placeholder="Brief explanation">
                             </div>
@@ -164,8 +176,11 @@
         </main>
     </div>
 
+    <script src="scripts/api.js"></script>
     <script src="scripts/admin-utils.js"></script>
     <script src="scripts/manage-quiz.js"></script>
 </body>
 
 </html>
+
+

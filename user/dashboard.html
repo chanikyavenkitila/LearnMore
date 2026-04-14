@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chanikya Dashboard - LearnMore</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/home.css">
+    <style>
+        .dashboard-header {
+            background: linear-gradient(135deg, var(--primary) 0%, rgba(99, 102, 241, 0.6) 100%);
+            padding: 3rem;
+            border-radius: 1rem;
+            color: white;
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            box-shadow: 0 10px 30px rgba(99, 102, 241, 0.2);
+        }
+        .dashboard-avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: white;
+            color: var(--primary);
+            font-size: 3rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+        .stat-card {
+            padding: 1.5rem;
+            border-radius: 1rem;
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+        .stat-value {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navbar -->
+    <nav class="navbar glass">
+        <a href="home.html" class="nav-brand gradient-text">LearnMore</a>
+        <button class="mobile-menu-btn">☰</button>
+        <div class="nav-links">
+            <a href="dashboard.html" class="nav-item active">Dashboard</a>
+            <a href="courses.html" class="nav-item">Courses</a>
+            <a href="quiz.html" class="nav-item">Quiz</a>
+            <a href="practice.html" class="nav-item">Practice</a>
+            <a href="placement.html" class="nav-item">Placement</a>
+            <a href="doubts.html" class="nav-item">Doubts</a>
+            <a href="company.html" class="nav-item">Company Questions</a>
+            <a href="live-classes.html" class="nav-item">Live Classes</a>
+            <a href="compiler.html" class="nav-item">Compiler</a>
+        </div>
+        <div class="nav-actions">
+            <button id="themeToggle" class="theme-toggle" title="Toggle Dark Mode">☀️</button>
+            <a href="profile.html" style="text-decoration: none;">
+                <div class="profile-avatar" title="My Profile">C</div>
+            </a>
+            <a href="logout.html" class="btn btn-outline logout-btn" style="padding: 0.5rem 1rem; font-size: 0.875rem;">Logout</a>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="container main-content fade-in">
+        <div class="dashboard-header">
+            <div class="dashboard-avatar" id="dashAvatar">C</div>
+            <div>
+                <h1 style="font-size: 2.5rem; margin-bottom: 0.5rem;">Welcome back, <span id="dashName">Chanikya</span>!</h1>
+                <p style="opacity: 0.9; font-size: 1.1rem;">Here is your personal learning overview for today.</p>
+            </div>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-card glass">
+                <div class="stat-value">12</div>
+                <div style="color: var(--text-secondary);">Courses Enrolled</div>
+            </div>
+            <div class="stat-card glass">
+                <div class="stat-value">45</div>
+                <div style="color: var(--text-secondary);">Hours Learned</div>
+            </div>
+            <div class="stat-card glass">
+                <div class="stat-value">8</div>
+                <div style="color: var(--text-secondary);">Certificates</div>
+            </div>
+            <div class="stat-card glass">
+                <div class="stat-value">Top 5%</div>
+                <div style="color: var(--text-secondary);">Global Rank</div>
+            </div>
+        </div>
+
+        <section class="courses-section" style="margin-bottom: 3rem;">
+            <div class="section-header">
+                <h2 class="section-title">Your Active Courses</h2>
+                <a href="courses.html" class="link">View Catalog</a>
+            </div>
+            <div class="course-grid" id="dashboardCourseGrid">
+                <p style="color:var(--text-secondary);text-align:center;grid-column:1/-1">Loading your progress...</p>
+            </div>
+        </section>
+        
+        <section class="glass" style="padding: 2rem; border-radius: 1rem;">
+            <h2 class="section-title" style="margin-bottom: 1rem;">Recent Placements Data</h2>
+            <p style="color: var(--text-secondary); margin-bottom: 1.5rem;">View latest placement drives matching your profile.</p>
+            <a href="placement.html" class="btn btn-primary" style="text-decoration: none;">View Placements</a>
+        </section>
+    </main>
+
+    <script src="scripts/main.js"></script>
+    <script src="scripts/nav.js"></script>
+    <script src="scripts/session.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            const user = getCurrentUser();
+            if (!user) {
+                window.location.href = 'index.html';
+                return;
+            }
+
+            document.getElementById('dashName').textContent = user.name;
+            const letter = user.name.charAt(0).toUpperCase();
+            document.getElementById('dashAvatar').textContent = letter;
+            document.querySelector('.profile-avatar').textContent = letter;
+
+            // Load enrolled courses from backend
+            const enrollments = await loadUserEnrollments();
+            const grid = document.getElementById('dashboardCourseGrid');
+
+            if (!enrollments || enrollments.length === 0) {
+                grid.innerHTML = '<p style="color:var(--text-secondary);text-align:center;grid-column:1/-1">You are not enrolled in any courses yet.</p>';
+                return;
+            }
+
+            grid.innerHTML = enrollments.map(e => {
+                const c = e.course || {};
+                const img = c.thumbnailUrl || 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=500&auto=format&fit=crop&q=60';
+                const progress = e.progress || Math.floor(Math.random() * 100); // Mock progress for dashboard
+                return `
+                    <article class="course-card glass" style="cursor:pointer;" onclick="window.location.href='course-player.html'">
+                        <div class="course-image">
+                            <img src="${img}" alt="${c.title}" style="width:100%;height:100%;object-fit:cover;">
+                            <span class="course-tag">${progress}% Complete</span>
+                        </div>
+                        <div class="course-content">
+                            <h3 class="course-title">${c.title || 'Course'}</h3>
+                            <div style="width: 100%; height: 6px; background: rgba(255,255,255,0.1); border-radius: 3px; margin-top: 1rem; overflow: hidden;">
+                                <div style="width: ${progress}%; height: 100%; background: var(--primary);"></div>
+                            </div>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+        });
+    </script>
+</body>
+</html>
